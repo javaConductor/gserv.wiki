@@ -1,1 +1,48 @@
-Welcome to the gserv wiki!
+<div  ng-controller="GServGeneralDocsCtrl">
+<span class="docs-header">gServ</span>
+
+        <h2 class="docs-sub-header">What is gServ?</h2>
+        <span class="docs-content">
+            gServ is a tool for creating and deploying REST based services using Groovy without the
+            hassle of a container (JBoss, Jetty, etc.) .  Using gServ, you can easily define
+            REST resources as Groovy scripts or embed  gServ in your application. gServ is
+            perfect for creating lightweight micro services.
+        </span>
+
+            <br/><span class="docs-sub-header">Features:</span>
+            <ul class="docs-content">
+                <li>Container Free
+                <li>No other dependencies
+                <li>Serve static files
+                <li>Serve Groovy script as REST resources
+                <li>Plugin API
+                <li>Embeddable
+                <li>Standalone Mode
+                <li>CORS support
+                <li>Compression support
+                <li>ETag support
+                <li>Basic Authentication
+                <li> HTTPS
+
+                <span class="docs-sub-header">Requirements:</span>
+                <li>Java JDK 1.6+
+            </ul>
+
+    <div class="docs-content">
+        <span class="docs-sub-header">Basic Concepts</span>
+        <table width="90%" class="docs-content">
+            <tr><th>Term</th>             <th>Meaning</th></tr>
+            <tr><td>Resources</td>      <td>Resources define resource handlers - one for each HTTP method. </td></tr>
+            <tr><td>Server Config</td><td>The config encapsulates any resources, end-points, filters, and plugins. </td></tr>
+            <tr><td>Server Instance</td><td>This is the actual server that will listen to the specified port and handle
+                requests based on its configuration.</td></tr>
+        </table>
+
+        <span class="docs-sub-header">gServ can be used in two ways</span>
+        <div class="docs-content">
+            <li><a ng-click="gotoPage('/framework')">Framework</a></li>
+            <li><a ng-click="gotoPage('/standalone')">Standalone</a></li>
+        </div>
+    </div>
+
+</div>
