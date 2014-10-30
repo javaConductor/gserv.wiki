@@ -37,7 +37,7 @@
 
         <span class="docs-sub-header">gServ can be used in two ways</span>
         <div class="docs-content">
-            <li><a ng-click="gotoPage('/framework')">Framework</a></li>
+            <li><a ng-click="gotoPage('/framework')">[Framework](https://github.com/javaConductor/gserv/wiki/gServ-Framework)</a></li>
             <li><a ng-click="gotoPage('/standalone')">Standalone</a></li>
         </div>
     </div>
