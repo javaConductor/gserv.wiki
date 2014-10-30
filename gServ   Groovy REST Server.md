@@ -37,6 +37,6 @@
     </div>
 
 </div>
-<span class="docs-sub-header">gServ can be used in two ways</span>
-[Framework](https://github.com/javaConductor/gserv/wiki/gServ-Framework)
+<span class="docs-sub-header">gServ can be used in two ways</span><br/>
+[Framework](https://github.com/javaConductor/gserv/wiki/gServ-Framework)<br/>
 [Standalone](https://github.com/javaConductor/gserv/wiki/gServ-Standalone)
