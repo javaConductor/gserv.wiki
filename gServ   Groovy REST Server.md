@@ -1,6 +1,4 @@
 <div  ng-controller="GServGeneralDocsCtrl">
-<span class="docs-header">gServ</span>
-
         <h2 class="docs-sub-header">What is gServ?</h2>
         <span class="docs-content">
             gServ is a tool for creating and deploying REST based services using Groovy without the
@@ -9,7 +7,7 @@
             perfect for creating lightweight micro services.
         </span>
 
-            <br/><span class="docs-sub-header">Features:</span>
+            <br/><h3>Features:</h3>
             <ul class="docs-content">
                 <li>Container Free
                 <li>No other dependencies
@@ -23,13 +21,12 @@
                 <li>ETag support
                 <li>Basic Authentication
                 <li> HTTPS
-
-                <span class="docs-sub-header">Requirements:</span>
-                <li>Java JDK 1.6+
             </ul>
+                <h3>Requirements:</h3>
+                <ul><li>Java JDK 1.6+</ul>
 
     <div class="docs-content">
-        <span class="docs-sub-header">Basic Concepts</span>
+        <h3>Basic Concepts</h3>
         <table width="90%" class="docs-content">
             <tr><th>Term</th>             <th>Meaning</th></tr>
             <tr><td>Resources</td>      <td>Resources define resource handlers - one for each HTTP method. </td></tr>
