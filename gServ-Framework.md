@@ -1,20 +1,18 @@
-# gServ Framework
-
-### gServ framework provides a container-free way to expose new or existing functionality as a REST based service.
+#### gServ framework provides a container-free way to expose new or existing functionality as a REST based service.
 
 ## Getting Started
 
 * Download and install Gradle
-* Clone gServ from GitHub
+* Clone gServ from [GitHub](https://github.com/javaConductor/gserv.git)
 
 At the commandline, in the root directory of the gServ project, run:
 `prompt> gradle install`
 This will add it to your local Maven repository as 'org.groovyrest:gserv:[latest version]' so you can use it your Maven/Gradle apps or just get the jar file and use it directly..
 ## Creating REST Resources:
 
-Creating REST resources is easy to do. Either use the static or instance methods:
-        `GServ.Resource<(path, config)`
-        `new GServ().resource<(path, config)</pre>`
+Creating REST resources is easy to do. Either use the static or instance methods:<pre>
+        GServ.Resource<(path, config)
+        new GServ().resource<(path, config)</pre>
 The <i>path</i> argument contains the path prefix for this resource<br/>
 The <i>config</i> argument is a Closure defining the endpoint of this resource
 
