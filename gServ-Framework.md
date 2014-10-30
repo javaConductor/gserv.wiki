@@ -1,31 +1,25 @@
-<span class="docs-header">gServ Framework</span>
-<div class="docs-content">
-    gServ framework provides a container-free way to expose new or existing functionality as a REST based service.
-    <hr/>
-    <div class="docs-content">
-        <p class="docs-sub-header">Getting Started</p>
-        <li>Download and install <a href="http://www.gradle.org/downloads">Gradle</a></li>
-        <li>Clone gServ from <a href="https://github.com/javaConductor/gserv.git">GitHub</a></li>
-        <li>At the commandline, in the root directory of the gServ project, run:
-            <pre>prompt> gradle install</pre>
-            This will add it to your local Maven repository as <strong>'org.groovyrest:gserv:[latest version]'</strong>
-            so you can use it your Maven/Gradle apps or just get the jar file and use it directly..
-        </li>
-    </div>
-    <hr/>
-    <div class="docs-content">
-        <p class="docs-sub-header">Creating REST Resources:</p>
-        Creating REST resources is easy to do. Either use the static or instance methods:
-    <pre>
-        GServ.Resource<(path, config)
-        new GServ().resource<(path, config)</pre>
-        The <i>path</i> argument contains the path prefix for this resource<br/>
-        The <i>config</i> argument is a Closure defining the endpoint of this resource
-        <br/>
+# gServ Framework
 
-        <p>
-            Here, we will create a Books REST resource.
-        </p>
+### gServ framework provides a container-free way to expose new or existing functionality as a REST based service.
+
+## Getting Started
+
+* Download and install Gradle
+* Clone gServ from GitHub
+
+At the commandline, in the root directory of the gServ project, run:
+`prompt> gradle install`
+This will add it to your local Maven repository as 'org.groovyrest:gserv:[latest version]' so you can use it your Maven/Gradle apps or just get the jar file and use it directly..
+## Creating REST Resources:
+
+Creating REST resources is easy to do. Either use the static or instance methods:
+        `GServ.Resource<(path, config)`
+        `new GServ().resource<(path, config)</pre>`
+The <i>path</i> argument contains the path prefix for this resource<br/>
+The <i>config</i> argument is a Closure defining the endpoint of this resource
+
+Here, we will create a Books REST resource. 
+
 <pre>
 def gserv = new GServ()
 
@@ -54,23 +48,20 @@ def bkResource = gserv.resource("/books") {
 }
 </pre>
 
-<span>
-    After this call, bkResource represents a resource with root '/books' and 3 routes:<br/>
-    <li>GET path='/books/faq'</li>
-    <li>GET path='/books/all'</li>
-   <li>GET path='/books/:id' (where 'id' could be a book ID.)</li>
-    This resource can now be added to a Service.
-</span>
-    </div>
-    <div class="docs-content">
-        <hr/>
-        <p class="docs-sub-header">Composing resources into Services</p>
-        <hr/>
-   <span class="docs-content">Services are made of Resources, additional Routes and Config Settings
-   Creating services in gServ is extremely simple.<br/>
-   The following code creates an HTTP server and starts it listening to port 8080:
-    </span>
-   <pre>
+After this call, bkResource represents a resource with root '/books' and 3 routes:
+
+    
+1. GET path='/books/faq' 
+1. GET path='/books/all' 
+1. GET path='/books/:id' (where 'id' could be a book ID.) 
+
+This resource can now be added to a Service.
+
+    
+## Composing resources into Services
+
+Services are made of Resources, additional Routes and Config Settings Creating services in gServ is extremely simple.
+The following code creates an HTTP server and starts it listening to port 8080:
 
     // The http() method creates a GServInstance
     gserv.http {
@@ -81,13 +72,6 @@ def bkResource = gserv.resource("/books") {
         resource(bkResource)
     }.start(8080);
 
-   </pre>
-
-    <span>In addition to serving the Books Resource, we also serve static docs from
-        the folder 'webapp'.  This folder can be on the file-system or on the
-        classpath.  <br/>The above call to useResourceDocs(true) tells gServ to look on the
-        classpath as well as the "webapp" folder for static resources. </span>
-        <hr/>
-    </div>
-
-</div>
+   
+In addition to serving the Books Resource, we also serve static docs from the folder 'webapp'. This folder can be on the file-system or on the classpath. 
+The above call to useResourceDocs(true) tells gServ to look on the classpath as well as the "webapp" folder for static resources.
