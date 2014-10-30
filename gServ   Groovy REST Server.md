@@ -34,12 +34,9 @@
             <tr><td>Server Instance</td><td>This is the actual server that will listen to the specified port and handle
                 requests based on its configuration.</td></tr>
         </table>
-
-        <span class="docs-sub-header">gServ can be used in two ways</span>
-        <div class="docs-content">
-            <li>[Framework](https://github.com/javaConductor/gserv/wiki/gServ-Framework)</li>
-            <li><a ng-click="gotoPage('/standalone')">Standalone</a></li>
-        </div>
     </div>
 
 </div>
+<span class="docs-sub-header">gServ can be used in two ways</span>
+[Framework](https://github.com/javaConductor/gserv/wiki/gServ-Framework)
+[Standalone](https://github.com/javaConductor/gserv/wiki/gServ-Standalone)
