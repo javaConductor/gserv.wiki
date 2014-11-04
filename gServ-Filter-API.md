@@ -63,8 +63,9 @@
 </p>
 
 <h2>Filter Behavior Closure Signatures</h2>
-<h3>Before </h3>
+<h3>Before*</h3>
 <pre>HttpExchange beforeFn ( )</pre>
+\* When filter option 'PassRouteParams' is set to true in the filter config, all the args that would go to the actual resource will be pass here also.
 
 <h3>After </h3>
 <pre>byte[] afterFn ( HttpExchange exchange, byte[] data )</pre>
