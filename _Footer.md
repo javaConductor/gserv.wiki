@@ -1,1 +1,1 @@
-gServ - Copyright (c) 2014 Lee Collins
+gServ © 2014 Lee Collins.  All rights reserved.
