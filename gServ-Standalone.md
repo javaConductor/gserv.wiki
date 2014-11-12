@@ -1,5 +1,5 @@
 
-###gServ may be used as an HTTP sever to serve static content as well as REST resouirces
+###gServ may be used as an HTTP sever to serve static content as well as REST resources
 ##Getting Started
 ###Prerequisites
 1. Install Java 1.6+ and Set JAVA_HOME to point to the installation.
