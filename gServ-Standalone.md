@@ -48,43 +48,63 @@ The content of Math.groovy:
     }
 </pre>
 
-<h2>GServ Commandline Options</h2><div>
+##GServ Commandline Options
+<div>
         <table>
             <tr>
                 <th>Option</th>
                 <th>Meaning</th>
-                <th>Example</th>
             </tr>
             <tr>
-                <td class="cmdLineOption">-s</td>  <td class="optionDescription">Static Content Folder</td>  <td class="optionExample"></td>
+                <td class="cmdLineOption">-s</td>  <td class="optionDescription">Static Content Folder</td>  
             </tr>
             <tr>
-                <td class="cmdLineOption">-a</td>  <td class="optionDescription">The address to which to listen. Only requests for this particular IP address will be fullfiled. </td><td class="optionExample">
-                <pre>gserv -s /public -a 192.166.2.33 -p 12000</pre></td>
+                <td colspan='2'> </td>
+            </tr>
+            <tr>
+                <td class="cmdLineOption">-a</td>  
+                <td class="optionDescription">The address to which to listen. Only requests for this particular IP address will be fullfiled. </td>
+            </tr>
+            <tr>
+                <td colspan='2' class="optionExample"> Example: <pre>gserv -s /public -a 192.166.2.33 -p 12000</pre></td>
                 </td>
             </tr>
             <tr>
-                <td class="cmdLineOption">-p</td>  <td class="optionDescription">The port on which to listen. </td><td class="optionExample">
-                <pre>gserv -s /public -p 12000</pre></td>
-                </td>
+                <td class="cmdLineOption">-p</td>  
+                <td class="optionDescription">The port on which to listen. </td>
             </tr>
             <tr>
-                <td class="cmdLineOption">-i</td>  <td class="optionDescription">GServ Instance Script</td>  <td class="optionExample"></td>
+                <td colspan='2'> Example: <pre>gserv -s /public -p 12000</pre></td>
             </tr>
             <tr>
-                <td class="cmdLineOption">-d</td>  <td class="optionDescription">Default Resource</td>  <td class="optionExample"></td>
+                <td class="cmdLineOption">-i</td>  <td class="optionDescription">GServ Instance Script</td>  
             </tr>
             <tr>
-                <td class="cmdLineOption">-r </td>  <td class="optionDescription">GServ Resource Scripts< (separated by commas)</td>  <td class="optionExample"></td>
+                <td colspan='2'> </td>
             </tr>
             <tr>
-                <td class="cmdLineOption">-j </td>  <td class="optionDescription">Classpath (list of Jars separated by commas)</td>  <td class="optionExample"> <pre>gserv -s /public -r This.groovy,That.groovy -j This.jar,That.jar</pre></td>
+                <td class="cmdLineOption">-d</td>  <td class="optionDescription">Default Resource</td>  
             </tr>
             <tr>
-                <td colspan="3">OR</td>
+                <td colspan='2'> </td>
             </tr>
             <tr>
-                <td class="cmdLineOption">-c</td>  <td class="optionDescription">GServ Config file name</td>  <td class="optionExample"></td>
+                <td class="cmdLineOption">-r </td>  <td class="optionDescription">GServ Resource Scripts (separated by commas)</td>  
+            </tr>
+            <tr>
+                <td colspan='2'> </td>
+            </tr>
+            <tr>
+                <td class="cmdLineOption">-j </td>  <td class="optionDescription">Classpath (list of Jars separated by commas)</td>
+            </tr>
+            <tr>
+                <td colspan='2'> Example: <pre>gserv -s /public -r This.groovy,That.groovy -j This.jar,That.jar</pre></td>
+            </tr>
+            <tr>
+                <td class="cmdLineOption">-c</td>  <td class="optionDescription">GServ Config file name</td> 
+            </tr>
+            <tr>
+                <td colspan='2'> </td>
             </tr>
         </table>
 </div>
