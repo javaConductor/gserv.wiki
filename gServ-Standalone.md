@@ -59,7 +59,7 @@ The content of Math.groovy:
                 <td class="cmdLineOption">-s</td>  <td class="optionDescription">Static Content Folder</td>  <td class="optionExample"></td>
             </tr>
             <tr>
-                <td class="cmdLineOption">-p</td>  <td class="optionDescription">The address to which to listen. Only requests for this particular IP address will be fullfiled. </td><td class="optionExample">
+                <td class="cmdLineOption">-a</td>  <td class="optionDescription">The address to which to listen. Only requests for this particular IP address will be fullfiled. </td><td class="optionExample">
                 <pre>gserv -s /public -a 192.166.2.33 -p 12000</pre></td>
                 </td>
             </tr>
