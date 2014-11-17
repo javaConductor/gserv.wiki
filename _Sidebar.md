@@ -1,6 +1,6 @@
-##[gServ Groovy REST Server](github.com/javaConductor/gserv/wiki/gServ---Groovy-REST-Server)
-###[gServ as Framework](github.com/javaConductor/gserv/wiki/gServ-Framework)
-###[gServ as Standalone](github.com/javaConductor/gserv/wiki/gServ-Standalone)
+##[gServ Groovy REST Server](/gServ---Groovy-REST-Server)
+###[gServ as Framework](/gServ-Framework)
+###[gServ as Standalone](/gServ-Standalone)
 
 ##Basic
 ###[gServ Filters](github.com/javaConductor/gserv/wiki/gServ-Filters)
