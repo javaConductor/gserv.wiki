@@ -1,4 +1,4 @@
-##[gServ Groovy REST Server](/gServ---Groovy-REST-Server)
+##[gServ Groovy REST Server](gServ Groovy REST Server)
 ###[gServ as Framework](/gServ-Framework)
 ###[gServ as Standalone](/gServ-Standalone)
 
