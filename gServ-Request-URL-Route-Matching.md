@@ -38,6 +38,10 @@ new GServ().http {
     }
 }.start(8080);
 </pre>
+
+###Notes
+The value 'bookId' will be of type BigDecimal.
+
 ###Match Examples
 <pre>http://yourhost:8080/books/24</pre>
 <pre>http://yourhost:8080/books/45.45</pre>
@@ -49,14 +53,15 @@ new GServ().http {
 ###Given
 <pre>
 new GServ().http {
-    get("/bySSN/:ssn:`\\d\\d\\d\\-\\d\\d\\-\\d\\d\\d\\d`" ){ ssn ->
+    get "/bySSN/:ssn:`\\d\\d\\d\\-\\d\\d\\-\\d\\d\\d\\d`" , { ssn ->
         writeText "text/plain", "SSN is $ssn."
     }
 }.start(8080);
 </pre>
 
 ###Notes
-The regular expression in surounded in back-ticks (`).
+The regular expression in surounded in backtick 
+characters (`).
 The backslashes need to be doubled so the compiler will know you mean a literal back slash and not a control character.
 
 ###Match Examples
