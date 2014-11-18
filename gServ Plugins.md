@@ -1,6 +1,16 @@
 #Using Plugins
 
-## Using Existing Plugins
+## Using Built-in Plugins
+- Compression
+Supports Encoding-Type: gzip, compress
+- CORS
+- Client Caching (ETag-Weak/Strong)
+
+####Notes:
+The built-in plugins do not need to be registered - just declared inside the gServInstance. 
+
+## Using Third-Party or Custom Plugins
+The first thing we must do in order to use the plugin is register it with PluginMgr.
 
 ### Register Plugin
 <pre>
@@ -25,8 +35,3 @@ new GServ().plugins{
 ####Notes:
 To declare a plugin, use the 'plugins' function of GServ instance and pass the closure that defines the plugins for this gServInstance.  In this closure, call the function 'plugin(name,options)' for each plugin you would like to use in that gServInstance.  Plugins may add Routes, Filters or new functions to the various definition closures (eg. ServerInstanceDef, ResourceActionDef, etc.)
 
-## Pre-Registered Plugins
-- Compression
-Supports compression type: gzip
-- CORS
-- Client Caching (ETag-Weak/Strong)
