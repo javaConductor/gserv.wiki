@@ -33,6 +33,6 @@ new GServ().plugins{
 </pre>
 
 ####Notes:
-To declare a plugin, use the 'plugins' function of GServ instance and pass the closure that defines the plugins for this gServInstance.  In this closure, call the function 'plugin(name,options)' for each plugin you would like to use in that gServInstance.  Be sure to read the plugin's documentation for any added Routes, Filters or new functions to the various definition closures (eg. ServerInstanceDef, ResourceActionDef, etc.)
+To declare a plugin, use the 'plugins' function of GServ instance and pass the closure that defines the plugins for this gServInstance.  In this closure, call the function 'plugin(name,options)' for each plugin you would like to use in that gServInstance.  When using third-party plugins, be sure to read the plugin's documentation for any added Routes, Filters or new functions to the various definition closures (eg. ServerInstanceDef, ResourceActionDef, etc.)
 
 
