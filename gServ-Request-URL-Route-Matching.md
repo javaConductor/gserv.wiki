@@ -107,3 +107,23 @@ Any request without query parameter 'region' will NOT match.  The parameter valu
 <pre>http://yourhost:8080/books/all?region=UK</pre>
 <pre>http://yourhost:8080/books/all?region=XX</pre> 
 <pre>http://yourhost:8080/books/all?region=ANY_THING</pre> 
+
+## Matching Pattern with variable and variable Query
+
+###Given
+<pre>
+new GServ().http {
+    get "/books/:id:Integer?region=:region" , { bookId, region ->
+        writeText "text/plain", "Book $bookId in region $region."
+    }
+}.start(8080);
+</pre>
+
+###Notes
+Variable values are passed in-order to the handler closure.
+
+###Match Examples
+<pre>http://yourhost:8080/book/25?region=90</pre>
+<pre>http://yourhost:8080/book/77777?region=XX</pre> 
+<pre>http://yourhost:8080/book/10101010?region=ANY_THING</pre> 
+<pre>http://yourhost:8080/book/0?region=ANY_THING</pre> 
