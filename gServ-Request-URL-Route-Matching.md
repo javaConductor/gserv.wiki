@@ -85,7 +85,7 @@ The query paramewters are matched verbatim. Any request without query value (reg
 
 ###Match Examples
 <pre>http://yourhost:8080/books/all?region=UK</pre>
-<pre>http://yourhost:8080/books/all?region=US</pre> -- FAILS
+<pre color='red'>http://yourhost:8080/books/all?region=US -- FAILS</pre> 
 
 
 
