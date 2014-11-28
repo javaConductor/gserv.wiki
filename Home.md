@@ -31,18 +31,19 @@ def bookService = ...
 def bkResource = gserv.resource("/books") {
       ////
       // responds  to /books/faq
-      get("/faq", file("text/html", "BooksFaq.html"))
+      get "/faq", file("text/html", "BooksFaq.html")
+
       // responds  to /books/xyz
-      get(":id"), { id ->
+      get ":id", { id ->
           def book = bookService.get( id )
           writeJson(book)
       }
       // responds  to /books/all
-      get("/all", {  ->
+      get "/all", {  ->
         def books = bookService.allBooks ()
         header("content-type", "application/json")
         writeJSON(books)
-    })
+    }
 }
 </pre>
 
@@ -64,10 +65,12 @@ The following code creates an HTTP server and starts it listening to port 8080:
     // The http() method creates a GServInstance
     gserv.http {
         // setup a directory for static files
-        static_root ("webapp")
-       useResources(true)
+        static_root "webapp"
+        // tell gServ to look in the classpath when resolving requests for static content
+       useResources true
+
         /// add Book REST resources to our GServ instance
-        resource(bkResource)
+        resource bkResource
     }.start(8080);
 
    
