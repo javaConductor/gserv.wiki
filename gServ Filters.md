@@ -31,8 +31,8 @@ A filter may be passive and do nithin more than record activity rather than effe
     <thead>
     <tr><th>Option</th><th>Type</th><th>Description.</th></tr>
     </thead>
-    <tr><th>PassRouteParams</th><td>Boolean</td><td>If true, the Action variables will be passed to the filterBehaviorClosure. Default is false.</td></tr>
-    <tr><th>MatchedRoutesOnly</th><td>Boolean</td><td>If true, the filterBehaviorClosure will ONLY be called when the request path actually matches an action or static path. Default is false.</td></tr>
+    <tr><th>PassActionParams</th><td>Boolean</td><td>If true, the Action variables will be passed to the filterBehaviorClosure. Default is false.</td></tr>
+    <tr><th>MatchedActionsOnly</th><td>Boolean</td><td>If true, the filterBehaviorClosure will ONLY be called when the request path actually matches an action or static path. Default is false.</td></tr>
 
 </table>
 
@@ -40,7 +40,7 @@ A filter may be passive and do nithin more than record activity rather than effe
 <h3>Before Filter</h3>
 <pre>
     // Add a filter to intercept and reject letters to 'Lee'
-    before("rejectLee", "/letter/:name", "GET", [(FilterOptions.PassRouteParams): true] ) { name ->
+    before("rejectLee", "/letter/:name", "GET", [(FilterOptions.PassActionParams): true] ) { name ->
         if ( name == "Lee")
             error(403, "Lee not allowed");
         else
