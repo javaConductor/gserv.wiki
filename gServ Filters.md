@@ -20,10 +20,10 @@ There are 3 builtin functions:
         filterBehaviorClosure( ) returns nothing
     </pre>
 
-<p>As you can probably guess, before-filters are called <b>before</b> the Route code is called.
-Similarly, after-filters are called <b>after</b> the Route code is called and has a chance to modify the output produced by the Route.
+<p>As you can probably guess, before-filters are called <b>before</b> the Action code is called.
+Similarly, after-filters are called <b>after</b> the Action code is called and has a chance to modify the output produced by the Action.
 
-<p>The filter may choose to: call a different Route, return a response or error, pre/post process the output of the Route processing.
+<p>The filter may choose to: call a different Action, return a response or error, pre/post process the output of the Action processing.
 A filter may be passive and do nithin more than record activity rather than effect input or output.
 </p>
 <p> </p>
@@ -31,8 +31,8 @@ A filter may be passive and do nithin more than record activity rather than effe
     <thead>
     <tr><th>Option</th><th>Type</th><th>Description.</th></tr>
     </thead>
-    <tr><th>PassRouteParams</th><td>Boolean</td><td>If true, the Route variables will be passed to the filterBehaviorClosure. Default is false.</td></tr>
-    <tr><th>MatchedRoutesOnly</th><td>Boolean</td><td>If true, the filterBehaviorClosure will ONLY be called when the request path actually matches a resource route or static path. Default is false.</td></tr>
+    <tr><th>PassRouteParams</th><td>Boolean</td><td>If true, the Action variables will be passed to the filterBehaviorClosure. Default is false.</td></tr>
+    <tr><th>MatchedRoutesOnly</th><td>Boolean</td><td>If true, the filterBehaviorClosure will ONLY be called when the request path actually matches an action or static path. Default is false.</td></tr>
 
 </table>
 
