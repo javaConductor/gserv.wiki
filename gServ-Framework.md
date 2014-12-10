@@ -7,7 +7,7 @@
 
 At the commandline, in the root directory of the gServ project, run:
 `prompt> gradle install`
-This will add it to your local Maven repository as 'org.groovyrest:gserv:[latest version]' so you can use it your Maven/Gradle apps or just get the jar file and use it directly..
+This will add it to your local Maven repository as 'io.github.javaconductor:gserv:0.9.x' so you can use it your Maven/Gradle apps or just get the jar file and use it directly..
 ## Creating REST Resources:
 
 Creating REST resources is easy to do. Either use the static or instance methods:<pre>
