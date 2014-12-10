@@ -14,7 +14,7 @@ Creating REST resources is easy to do. Either use the static or instance methods
         GServ.Resource<(path, config)
         new GServ().resource<(path, config)</pre>
 The <i>path</i> argument contains the path prefix for this resource<br/>
-The <i>config</i> argument is a Closure defining the endpoint of this resource
+The <i>config</i> argument is a Closure defining the available actions for resource
 
 Here, we will create a Books REST resource. 
 
@@ -24,7 +24,7 @@ def gserv = new GServ()
 /// Create a Books REST resource
 
 /* the root path is passed to the GServ.resource() method
-along with a closure defining the endpoints of the resource
+along with a closure defining the available actions of the resource
 */
 def bookService = ...
 
@@ -46,7 +46,7 @@ def bkResource = gserv.resource("/books") {
 }
 </pre>
 
-After this call, bkResource represents a resource with root '/books' and 3 routes:
+After this call, bkResource represents a resource with root '/books' and 3 actions:
 
     
 1. GET path='/books/faq' 
@@ -58,7 +58,7 @@ This resource can now be added to a Service.
     
 ## Composing resources into Services
 
-Services are made of Resources, additional Routes and Config Settings Creating services in gServ is extremely simple.
+Services are made of Resources, additional actions and Config Settings. Creating services in gServ is extremely simple.
 The following code creates an HTTP server and starts it listening to port 8080:
 
     // The http() method creates a GServInstance
