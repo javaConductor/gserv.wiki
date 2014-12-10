@@ -3,19 +3,19 @@
 ##Getting Started
 ###Prerequisites
 1. Install Java 1.6+ and Set JAVA_HOME to point to the installation.
-- Linux
-    - Download [gServ Installer](https://github.com/javaConductor/gserv/blob/master/gservInstaller-0.9.0.jar)
-    - run installer <pre>java -jar gservInstaller-0.9.0.jar </pre>
+1. Install gServ
+    - Linux
+        - Download [gServ Installer](https://github.com/javaConductor/gserv/blob/master/gservInstaller-0.9.0.jar)
+        - run installer <pre>java -jar gservInstaller-0.9.0.jar </pre>
     
-- Windows
+    - Windows
+        - Installer coming soon
+        - Use Gradle, Run installApp task. Use the script in $buildDir/build/install/gserv/bin/gserv
 
-1. Download install script
-1. Run install script
+
 1. Verify installation
+    - type 'gserv' at the prompt
 
-<pre>
-    prompt> gserv
-</pre>
 This should print the gServ version info to the console.
 <h2>Serving Static Content</h2>
 Here we serve static content from the <i>/public</i> folder on port 12000.
