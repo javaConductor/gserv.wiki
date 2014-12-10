@@ -3,6 +3,12 @@
 ##Getting Started
 ###Prerequisites
 1. Install Java 1.6+ and Set JAVA_HOME to point to the installation.
+- Linux
+    - Download [gServ Installer](https://github.com/javaConductor/gserv/blob/master/gservInstaller-0.9.0.jar)
+    - run installer <pre>java -jar gservInstaller-0.9.0.jar </pre>
+    
+- Windows
+
 1. Download install script
 1. Run install script
 1. Verify installation
