@@ -24,16 +24,14 @@ Here we serve static content from the <i>/public</i> folder on port 12000.
 </pre>
 The content of Math.groovy:
 <pre>
-    import org.groovyrest.gserv.GServ
-
     GServ.Resource("/math"){
-        get("/") {
-            writeText("text/plain", "Welcome to our GServ Math example");
+        get "/", {
+            writeText "text/plain", "Welcome to our GServ Math example"
         }
 
-        get("/:num1/:num2/:operation") { num1, num2, operation ->
-            def ans = 0;
-            def msg = "";
+        get "/:num1/:num2/:operation", { num1, num2, operation ->
+            def ans = 0
+            def msg = ""
             switch ( operation ){
                 case "add" : ans = (num1 as int) + (num2 as int);
                 case "subtract" : ans = (num1 as int) - (num2 as int);
@@ -43,7 +41,7 @@ The content of Math.groovy:
                 default:
                     msg = "Operation: $operation is not supported";
             }
-            writeText("text/plain",  msg);
+            writeText "text/plain",  msg
         }
     }
 </pre>
