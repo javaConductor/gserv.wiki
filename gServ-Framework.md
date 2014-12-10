@@ -73,4 +73,4 @@ The following code creates an HTTP server and starts it listening to port 8080:
 
    
 In addition to serving the Books Resource, we also serve static docs from the folder 'webapp'. This folder can be on the file-system or on the classpath. 
-The above call to useResourceDocs(true) tells gServ to look on the classpath as well as the "webapp" folder for static resources.
+The above call to useResourceDocs(true) tells gServ to look on the classpath (classpath:/docs) as well as the "webapp" folder for static resources.
