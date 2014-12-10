@@ -1,8 +1,5 @@
 #Using Plugins
 
-
-[gServ Groovy REST Server](gServ Groovy REST Server)
-
 ## Using Built-in Plugins
 - Compression
 Supports Encoding-Type: gzip, compress
