@@ -11,10 +11,10 @@ This will add it to your local Maven repository as 'io.github.javaconductor:gser
 ## Creating REST Resources:
 
 Creating REST resources is easy to do. Either use the static or instance methods:<pre>
-        GServ.Resource<(path, config)
-        new GServ().resource<(path, config)</pre>
+        GServ.Resource<(path, resourceDefinition)
+        new GServ().resource<(path, resourceDefinition)</pre>
 The <i>path</i> argument contains the path prefix for this resource<br/>
-The <i>config</i> argument is a Closure defining the available actions for resource
+The <i>resourceDefinition</i> argument is a Closure defining the available actions for resource
 
 Here, we will create a Books REST resource. 
 
