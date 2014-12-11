@@ -40,7 +40,7 @@ new GServ().http {
 </pre>
 
 ###Notes
-The value 'bookId' will be of type BigDecimal.
+The value 'bookId' will be of type Double.
 
 ###Match Examples
 <pre>http://yourhost:8080/books/24</pre>
