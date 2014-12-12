@@ -9,14 +9,16 @@
         - run installer <pre>java -jar gservInstaller-0.9.0.jar </pre>
     
     - Windows
-        - Installer coming soon
-        - Use Gradle, Run installApp task. Use the script in $buildDir/build/install/gserv/bin/gserv
+        - No Windows Installer yet
+        - copy the dist/windows/gserv folder from the project root to 
+        - 
+        - Use the script in $buildDir/build/install/gserv/bin/gserv
 
 
 1. Verify installation
     - type 'gserv' at the prompt
 
-This should print the gServ version info to the console.
+This should print the gServ options to the console.
 <h2>Serving Static Content</h2>
 Here we serve static content from the <i>/public</i> folder on port 12000.
     <pre>
