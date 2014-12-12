@@ -35,13 +35,13 @@ def bkResource = gserv.resource("/books") {
       // responds  to /books/xyz
       get ":id", { id ->
           def book = bookService.get( id )
-          writeJson(book)
+          writeJson book
       }
       // responds  to /books/all
       get "/all", {  ->
         def books = bookService.allBooks ()
-        header("content-type", "application/json")
-        writeJSON(books)
+        header "content-type", "application/json"
+        writeJSON books
     }
 }
 </pre>
