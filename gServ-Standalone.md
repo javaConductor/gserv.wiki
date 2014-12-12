@@ -118,8 +118,8 @@ The content of Math.groovy:
 Gserv Config files are JSON files describing the appications to deploy.
 The main elements are: https, plugin, apps, classpath.
 <p>https - optional. element containing SSL information </p>
-<p>plugins - optional. element containing SSL information </p>
-<p>apps - element containing SSL information </p>
+<p>plugins - optional. element containing plugins to register</p>
+<p>apps - array element containing application configs for each instance to be deployed </p>
 <p>classpath - optional. list of jar files with application dependencies </p>
 Below is an example configuration file:
 <div>
