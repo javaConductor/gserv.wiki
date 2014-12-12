@@ -112,3 +112,49 @@ The content of Math.groovy:
             </tr>
         </table>
 </div>
+
+##GServ Deployment Configuration File
+
+Gserv Config files are JSON files describing the appications to deploy.
+The main elements are: https, plugin, apps, classpath.
+<p>https - optional. element containing SSL information </p>
+<p>plugins - optional. element containing SSL information </p>
+<p>apps - element containing SSL information </p>
+<p>classpath - optional. list of jar files with application dependencies </p>
+Below is an example configuration file:
+<div>
+<pre>{
+    "https":{
+        "keyManagerAlgorithm": "SunX509",
+        "trustManagerAlgorithm": "SunX509",
+        "keystoreFilePath": "/Users/lcollins/gserv.keystore",
+        "keyStoreImplementation": "JKS",
+        "password": "remoteip",
+        "sslProtocol" : "TLS"
+    },
+    "plugins": {
+        "cors":             "io.github.javaconductor.gserv.plugins.cors.CorsPlugin",
+        "compression":"io.github.javaconductor.gserv.plugins.compression.CompressionPlugin.class",
+        "caching":        "io.github.javaconductor.gserv.plugins.caching.CachingPlugin.class"
+        },
+    "apps" : [{
+            "https": false,
+            "name" : "singlePageMath",
+            "resourceScripts" : ["resources/Resource1.groovy","resources/Resource2.groovy"],
+            "port" : 11111,
+            "bindAddress": "127.0.0.1",
+            "static_roots" : [ "/Users/lcollins/src/main/resources/docs" ]
+        },{
+              "https": true,
+              "name" : "singlePageMath2",
+              "resourceScripts" : ["resources/Resource2.groovy"],
+              "port" : 11112,
+              "bindAddress": 127.0.0.1,
+              "static_roots" : [ "/Users/lcollins/src/main/resources/docs" ]
+          }],
+
+    "classpath" : ["/apps/lib/*"]
+
+}
+</pre>
+</div>
