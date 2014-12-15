@@ -15,17 +15,17 @@
 </p>
 <h2>before( name, url, method, options, order, beforeFunction )</h2>
 <table border="1">
-    <tr> <th >Argument</th><th>Type</th><th>Description</th> </tr>
-    <tr> <td>name</td><td>String</td><td>Optional name of the filter.</td></tr>
-    <tr> <td>url</td><td>String</td><td>The path for which this filter is defined.</td></tr>
-    <tr> <td>method</td><td>List&lt;String&gt;</td><td>"GET" | "PUT" | "POST" | "DELETE"</td></tr>
-    <tr> <td>options</td><td>Map</td><td><table width="100%">
+    <tr> <th >Argument</th><th>Description</th> </tr>
+    <tr> <td>String name</td><td>Optional name of the filter.</td></tr>
+    <tr> <td>String url</td><td>The path for which this filter is defined.</td></tr>
+    <tr> <td>List&lt;String&gt; method</td><td>"GET" | "PUT" | "POST" | "DELETE"</td></tr>
+    <tr> <td>Map options</td><td><table width="100%">
         <tr><th>PassActionParams</th><td>Boolean</td><td>If true, the Action variables will be passed to the beforeFunction. Default is false.</td></tr>
         <tr><th>MatchedActionsOnly</th><td>Boolean</td><td>If true, the beforeFunction will ONLY be called when the request path actually matches an action or static path. Default is false.</td></tr>
     </table>
     </td></tr>
-    <tr> <td>order</td><td>Integer</td><td>An integer which specifies the relative order of filter execution.  Low numbers are run first. The default is 5. </td></tr>
-    <tr> <td>beforeFunction</td><td>Closure</td><td>The closure that is called whenever this filter is invoked.
+    <tr> <td>Integer order</td><td>An integer which specifies the relative order of filter execution.  Low numbers are run first. The default is 5. </td></tr>
+    <tr> <td>ClosurebeforeFunction</td><td>The closure that is called whenever this filter is invoked.
     The arguments passed to the closure vary depending on the filter's options.  If the 'PassActionParams'is set to 'true', then the action variables will be passed to the closure, in order, as arguments..
         <br/>This closure must return: the current HttpExchange, a modified or wrapped HttpExchange implementation, or null.
     </td></tr>
@@ -42,17 +42,17 @@
 
 <h2>after(name, uri, method, options, order, afterFunction)</h2>
 <table border="1">
-    <tr> <th >Argument</th><th>Type</th><th>Description</th> </tr>
-    <tr> <td>name</td><td>String</td><td>Optional name of the filter.</td></tr>
-    <tr> <td>url</td><td>String</td><td>The path for which this filter is defined.</td></tr>
-    <tr> <td>method</td><td>List</td><td>"GET" | "PUT" | "POST" | "DELETE"</td></tr>
-    <tr> <td>options</td><td>Map</td><td><table width="100%">
+    <tr> <th >Argument</th><th>Description</th> </tr>
+    <tr> <td>String name</td><td>Optional name of the filter.</td></tr>
+    <tr> <td>String url </td><td>The path for which this filter is defined.</td></tr>
+    <tr> <td>List method</td><td>"GET" | "PUT" | "POST" | "DELETE"</td></tr>
+    <tr> <td>Map options</td><td><table width="100%">
         <tr><th>PassActionParams</th><td>Boolean</td><td>If true, the Action variables will be passed to the afterFunction. Default is false.</td></tr>
         <tr><th>MatchedActionsOnly</th><td>Boolean</td><td>If true, the afterFunction will ONLY be called when the request path actually matches a resource action or static path. Default is false.</td></tr>
     </table>
     </td></tr>
-    <tr> <td>order</td><td>Integer</td><td>An integer which specifies the relative order of filter execution.  Lowest numbers are run first. The default is 5. </td></tr>
-    <tr> <td>afterFunction</td><td>Closure</td><td>The closure that is called whenever this filter is invoked. Returns null if no change to the data is needed else returns the modified data</td></tr>
+    <tr> <td>Integer order</td><td>An integer which specifies the relative order of filter execution.  Lowest numbers are run first. The default is 5. </td></tr>
+    <tr> <td>Closure afterFunction</td><td>The closure that is called whenever this filter is invoked. Returns null if no change to the data is needed else returns the modified data</td></tr>
 </table>
 
 <p>The after-filter may choose to:<ul>
