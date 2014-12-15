@@ -135,9 +135,7 @@ Below is an example configuration file:
         "sslProtocol" : "TLS"
     },
     "plugins": {
-        "cors":             "io.github.javaconductor.gserv.plugins.cors.CorsPlugin",
-        "compression":"io.github.javaconductor.gserv.plugins.compression.CompressionPlugin.class",
-        "caching":        "io.github.javaconductor.gserv.plugins.caching.CachingPlugin.class"
+        "myPlugin":  "thirdparty.plugins.MyPlugin"
         },
     "apps" : [{
             "https": false,
@@ -145,14 +143,14 @@ Below is an example configuration file:
             "resourceScripts" : ["resources/Resource1.groovy","resources/Resource2.groovy"],
             "port" : 11111,
             "bindAddress": "127.0.0.1",
-            "static_roots" : [ "/Users/lcollins/src/main/resources/docs" ]
+            "static_roots" : [ "/Users/javaConductor/src/main/resources/docs" ]
         },{
               "https": true,
               "name" : "singlePageMath2",
               "resourceScripts" : ["resources/Resource2.groovy"],
               "port" : 11112,
               "bindAddress": 127.0.0.1,
-              "static_roots" : [ "/Users/lcollins/src/main/resources/docs" ]
+              "static_roots" : [ "/Users/javaConductor/src/main/resources/docs" ]
           }],
 
     "classpath" : ["/apps/lib/*"]
