@@ -129,7 +129,7 @@ Below is an example configuration file:
     "https":{
         "keyManagerAlgorithm": "SunX509",
         "trustManagerAlgorithm": "SunX509",
-        "keystoreFilePath": "/Users/lcollins/gserv.keystore",
+        "keystoreFilePath": "/Users/javaConductor/gserv.keystore",
         "keyStoreImplementation": "JKS",
         "password": "remoteip",
         "sslProtocol" : "TLS"
