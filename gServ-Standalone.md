@@ -10,10 +10,10 @@
     
     - Windows
         - No Windows Installer yet
-        - copy the dist/windows/gserv folder from the project root to 
-        - 
-        - Use the script in $buildDir/build/install/gserv/bin/gserv
-
+        - copy the dist/windows/gserv*.zip folder from the project root to your local machine 
+        - copy the gserv folder in the zip file to your local machine
+        - add folder/gserv/bin to the PATH using the Control Panel -> System -> Advanced System Settings
+        - start new command shell
 
 1. Verify installation
     - type 'gserv' at the prompt
