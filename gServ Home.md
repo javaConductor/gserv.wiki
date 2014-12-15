@@ -22,7 +22,9 @@
                 <li> HTTPS
             </ul>
                 <h3>Requirements:</h3>
-                <ul><li>Java JDK 1.6+</ul>
+                <ul><li>Java JDK 1.6+</li>
+                    <li>Groovy 2.3+ (Framework only)</li>
+                </ul>
 
     <div class="docs-content">
         <h3>Basic Concepts</h3>
