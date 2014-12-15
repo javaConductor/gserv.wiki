@@ -11,7 +11,7 @@
     - Windows
         - No Windows Installer yet
         - download the dist/windows/gserv*.zip file from [GitHub](https://github.com/javaConductor/gserv/tree/master/dist/windows) to your local machine 
-        - copy the gserv folder in the zip file to your local machine
+        - copy the gserv folder in the zip file to the programs folder (eg. "C:\Program Files") on your local drive
         - add folder/gserv/bin to the PATH using the Control Panel -> System -> Advanced System Settings
         - start new command shell
 
