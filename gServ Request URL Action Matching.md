@@ -6,7 +6,7 @@
 <pre>
 new GServ().http {
     get "/books/inventory", { -> 
-        writeText "text/plain", "Here is the inventory."
+        write "text/plain", "Here is the inventory."
     } 
 }.start(8080);
 </pre>
@@ -19,7 +19,7 @@ new GServ().http {
 <pre>
 new GServ().http {
     get "/books/:id", { bookId -> 
-        writeText "text/plain", "Getting book $bookId."
+        write "text/plain", "Getting book $bookId."
     } 
 }.start(8080);
 </pre>
@@ -34,7 +34,7 @@ new GServ().http {
 <pre>
 new GServ().http {
     get "/books/:id:Number", { bookId -> 
-        writeText "text/plain", "BookId is a Number."
+        write "text/plain", "BookId is a Number."
     }
 }.start(8080);
 </pre>
@@ -54,7 +54,7 @@ The value 'bookId' will be of type Double.
 <pre>
 new GServ().http {
     get "/bySSN/:ssn:`\\d\\d\\d\\-\\d\\d\\-\\d\\d\\d\\d`" , { ssn ->
-        writeText "text/plain", "SSN is $ssn."
+        write "text/plain", "SSN is $ssn."
     }
 }.start(8080);
 </pre>
@@ -75,7 +75,7 @@ The backslashes need to be doubled so the compiler will know you mean a literal 
 <pre>
 new GServ().http {
     get "/books/all?region=UK" , {  ->
-        writeText "text/plain", "Books with Uk Region."
+        write "text/plain", "Books with Uk Region."
     }
 }.start(8080);
 </pre>
@@ -95,7 +95,7 @@ The query paramewters are matched verbatim. Any request without query value (reg
 <pre>
 new GServ().http {
     get "/books/all?region=:region" , { region ->
-        writeText "text/plain", "Books with $region Region."
+        write "text/plain", "Books with $region Region."
     }
 }.start(8080);
 </pre>
@@ -114,7 +114,7 @@ Any request without query parameter 'region' will NOT match.  The parameter valu
 <pre>
 new GServ().http {
     get "/books/:id:Integer?region=:region" , { bookId, region ->
-        writeText "text/plain", "Book $bookId in region $region."
+        write "text/plain", "Book $bookId in region $region."
     }
 }.start(8080);
 </pre>
