@@ -153,7 +153,7 @@ Below is an example configuration file:
               "static_roots" : [ "/Users/javaConductor/src/main/resources/docs" ]
           }],
 
-    "classpath" : ["/apps/lib/*"]
+    "classpath" : ["/apps/lib/service1.jar","/apps/lib/service2.jar"]
 
 }
 </pre>
