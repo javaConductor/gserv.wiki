@@ -46,7 +46,7 @@
 <tr><th colspan='2'>
 Creating REST Resources
 </th></tr>
-<tr><td width='60%'>
+<tr><td>
 <pre>
 
 /// create a GServ instance
@@ -72,7 +72,7 @@ def bkResource = gserv.resource("/books") {
 }
 
 </pre>
-</td>
+</td></tr><tr>
 <td width='40%'>
 The root path is passed to the GServ.resource() method along with a closure defining the actions for the resource.
 </td>
