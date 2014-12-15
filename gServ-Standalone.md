@@ -34,7 +34,7 @@ The content of Math.groovy:
 <pre>
     GServ.Resource("/math"){
         get "/", {
-            writeText "text/plain", "Welcome to our GServ Math example"
+            write "text/plain", "Welcome to our GServ Math example"
         }
 
         get "/:num1/:num2/:operation", { num1, num2, operation ->
@@ -49,7 +49,7 @@ The content of Math.groovy:
                 default:
                     msg = "Operation: $operation is not supported";
             }
-            writeText "text/plain",  msg
+            write "text/plain",  msg
         }
     }
 </pre>
