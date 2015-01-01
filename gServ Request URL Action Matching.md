@@ -30,10 +30,10 @@ new GServ().http {
 
 ## Matching Pattern with Type Constrained Variables
 
-###Given
+###Given - 1
 <pre>
 new GServ().http {
-    get "/books/:id:Number", { bookId -> 
+    get "/books/:id:Number", {Double bookId ->
         write "text/plain", "BookId is a Number."
     }
 }.start(8080);
@@ -47,6 +47,22 @@ The value 'bookId' will be of type Double.
 <pre>http://yourhost:8080/books/45.45</pre>
 <pre>http://yourhost:8080/books/76667645.343233546</pre>
 
+###Given - 2
+<pre>
+new GServ().http {
+    get "/books/:id:Integer", {Integer bookId ->
+        write "text/plain", "BookId is an Integer."
+    }
+}.start(8080);
+</pre>
+
+###Notes
+The value 'bookId' will be of type Integer.
+
+###Match Examples
+<pre>http://yourhost:8080/books/24</pre>
+<pre>http://yourhost:8080/books/45</pre>
+<pre>http://yourhost:8080/books/766676</pre>
 
 ## Matching Pattern with Variables Conforming to Regular Expression
 
