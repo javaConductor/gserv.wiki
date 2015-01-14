@@ -25,9 +25,9 @@
     </table>
     </td></tr>
     <tr> <td>Integer order</td><td>An integer which specifies the relative order of filter execution.  Low numbers are run first. The default is 5. </td></tr>
-    <tr> <td>ClosurebeforeFunction</td><td>The closure that is called whenever this filter is invoked.
+    <tr> <td>Closure beforeFunction</td><td>The closure that is called whenever this filter is invoked.
     The arguments passed to the closure vary depending on the filter's options.  If the 'PassActionParams'is set to 'true', then the action variables will be passed to the closure, in order, as arguments..
-        <br/>This closure must return: the current HttpExchange, a modified or wrapped HttpExchange implementation, or null.
+        <br/>This closure must return: a modified or wrapped RequestContext implementation, or null.
     </td></tr>
 
 </table>
@@ -64,11 +64,11 @@
 
 <h2>Filter Function Signatures</h2>
 <h3>Before*</h3>
-<pre>HttpExchange beforeFn ( )</pre>
+<pre>RequestContext beforeFn ( )</pre>
 \* When filter option 'PassActionParams' is set to true in the filter config, all the args that would go to the actual resource will be pass here also. */
 
 <h3>After </h3>
-<pre>byte[] afterFn ( HttpExchange exchange, byte[] data )</pre>
+<pre>byte[] afterFn ( RequestContext requestContext, byte[] data )</pre>
 
 <h2>Filter Examples</h2>
 <h3>Before Filter</h3>
@@ -84,7 +84,7 @@
 <h3>After Filter</h3>
 <pre>
     // Add a filter to capture the response and change its text to uppercase
-    after "upperCaseFilter", "/letter/:name", "GET", [:], { data ->
+    after "upperCaseFilter", "/letter/:name", "GET", [:], { requestContext, data ->
         def newData = new String(data).toUpperCase().bytes;
         return newData;
     } </pre>
