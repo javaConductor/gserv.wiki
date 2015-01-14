@@ -65,7 +65,7 @@
 <h2>Filter Function Signatures</h2>
 <h3>Before*</h3>
 <pre>HttpExchange beforeFn ( )</pre>
-\* When filter option 'PassActionParams' is set to true in the filter config, all the args that would go to the actual resource will be pass here also.
+\* When filter option 'PassActionParams' is set to true in the filter config, all the args that would go to the actual resource will be pass here also. */
 
 <h3>After </h3>
 <pre>byte[] afterFn ( HttpExchange exchange, byte[] data )</pre>
@@ -77,16 +77,14 @@
     before "rejectLee", "/letter/:name", "GET", [(FilterOptions.PassActionParams): true], { name ->
         if ( name == "Lee")
             error 403, "Lee not allowed"
-        else
-            nextFilter();
-        return exchange;
+        requestContext; /// before filter closures return the requestContext
     }
 </pre>
 
 <h3>After Filter</h3>
 <pre>
     // Add a filter to capture the response and change its text to uppercase
-    after("upperCaseFilter", "/letter/:name", "GET", [:] ) { exchange, data ->
+    after "upperCaseFilter", "/letter/:name", "GET", [:], { data ->
         def newData = new String(data).toUpperCase().bytes;
         return newData;
     } </pre>
