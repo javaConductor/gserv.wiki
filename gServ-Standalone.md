@@ -6,7 +6,7 @@
 1. Install gServ
     - Linux
         - Download [gServ Installer](https://github.com/javaConductor/gserv/blob/master/gservInstaller-0.9.0.jar)
-        - run installer <pre>java -jar gservInstaller-0.9.0.jar </pre>
+        - run installer <pre>java -jar gservInstaller-&lt;version&gt;.jar </pre>
     
     - Windows
         - No Windows Installer yet
@@ -32,7 +32,7 @@ Here we serve static content from the <i>/public</i> folder on port 12000.
 </pre>
 The content of Math.groovy:
 <pre>
-    GServ.Resource("/math"){
+    [GServ.Resource("/math"){
         get "/", {
             write "text/plain", "Welcome to our GServ Math example"
         }
@@ -51,7 +51,7 @@ The content of Math.groovy:
             }
             write "text/plain",  msg
         }
-    }
+    }]
 </pre>
 
 ##GServ Commandline Options
