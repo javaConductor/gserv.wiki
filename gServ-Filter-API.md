@@ -94,3 +94,11 @@
             def newData = new String(data).toUpperCase().bytes;
             return newData;
     } </pre>
+
+<h2>Creating Filters</h2>
+<h3>ResourceActionFactory</h3>
+To create a filter, the ResourceActionFactory is used.
+To create After filter:
+<pre>ResourceActionFactory.createAfterFilter(name, url, options, order, closure)</pre>
+And to create Before filter:
+<pre>ResourceActionFactory.createBeforeFilter(name, url, options, order, closure)</pre>
