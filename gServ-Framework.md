@@ -1,13 +1,23 @@
-#### gServ framework provides a container-free way to expose new or existing functionality as a REST based service.
+#### gServ Framework provides a container-free way to expose new or existing functionality as a REST based service.
 
 ## Getting Started
 
-* Download and install Gradle
-* Clone gServ from [GitHub](https://github.com/javaConductor/gserv.git)
+* Using Maven
+Add the following dependency to your pom.xml file
 
-At the commandline, in the root directory of the gServ project, run:
-`prompt> gradle install`
-This will add it to your local Maven repository as 'io.github.javaconductor:gserv:0.9.x' so you can use it your Maven/Gradle apps or just get the jar file and use it directly..
+<pre>
+&lt;dependency>
+        &lt;groupId>io.github.javaconductor&lt;/groupId>
+        &lt;artifactId>gserv&lt;/artifactId>
+        &lt;version>0.9.3&lt;/version>
+        &lt;type>jar&lt;/type>
+&lt;/dependency>
+</pre>
+
+* Using Gradle
+Add the following dependency to your build.gradle file
+<pre>compile(group: 'io.github.javaconductor', name: 'gserv', version: '[Version]', ext: 'jar')</pre>
+
 ## Creating REST Resources:
 
 Creating REST resources is easy to do. Either use the static or instance methods:<pre>
