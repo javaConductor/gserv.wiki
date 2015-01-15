@@ -13,11 +13,28 @@ Add the following dependency to your pom.xml file
         &lt;type>jar&lt;/type>
 &lt;/dependency>
 </pre>
-
+Also, add the following repository reference to your repositiories element:
+<pre>
+    &lt;repositories>
+        .
+        &lt;repository>
+          &lt;id>jCenter&lt;/id>
+          &lt;name>Bintray jCenter Repository &lt;/name>
+          &lt;layout>default&lt;/layout>
+          &lt;url>http://jcenter.bintray.com&lt;/url>
+        &lt;/repository>
+        .
+    &lt;/repositories>
+</pre>
 * Using Gradle
 Add the following dependency to your build.gradle file
 <pre>compile(group: 'io.github.javaconductor', name: 'gserv', version: '[Version]', ext: 'jar')</pre>
-
+Also, add the following repository reference:
+<pre>
+repositories {
+&nbsp;&nbsp;&nbsp;&nbsp;jcenter() 
+}
+</pre>
 ## Creating REST Resources:
 
 Creating REST resources is easy to do. Either use the static or instance methods:<pre>
