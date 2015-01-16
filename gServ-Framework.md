@@ -35,6 +35,7 @@ repositories {
 &nbsp;&nbsp;&nbsp;&nbsp;jcenter() 
 }
 </pre>
+
 ## Creating REST Resources:
 
 Creating REST resources is easy to do. Either use the static or instance methods:<pre>
