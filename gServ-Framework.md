@@ -9,7 +9,7 @@ Add the following dependency to your pom.xml file
 &lt;dependency>
         &lt;groupId>io.github.javaconductor&lt;/groupId>
         &lt;artifactId>gserv&lt;/artifactId>
-        &lt;version>0.9.3&lt;/version>
+        &lt;version>0.9.4&lt;/version>
         &lt;type>jar&lt;/type>
 &lt;/dependency>
 </pre>
