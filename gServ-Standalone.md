@@ -5,7 +5,7 @@
 1. Install Java 1.6+ and Set JAVA_HOME to point to the installation.
 1. Install gServ
     - Linux
-        - Download [gServ Installer](https://github.com/javaConductor/gserv/blob/master/gservInstaller-0.9.0.jar)
+        - Download [gServ Installer](https://github.com/javaConductor/gserv/blob/master/gservInstaller-0.9.5.jar) 
         - run installer <pre>java -jar gservInstaller-&lt;version&gt;.jar </pre>
     
     - Windows
