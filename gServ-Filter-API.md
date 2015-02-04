@@ -65,7 +65,7 @@
 <h2>Filter Function Signatures</h2>
 <h3>Before*</h3>
 <pre>RequestContext beforeFn ( )</pre>
-* When filter option 'PassActionParams' is set to true in the filter config, all the args that would go to the actual resource will be pass here also.
+* When filter option 'PassActionParams' is set to true in the filter config, all the args that would go to the actual action will be pass here also.
 
 <h3>After </h3>
 <pre>byte[] afterFn ( RequestContext requestContext, byte[] data )</pre>
@@ -95,7 +95,7 @@
             return newData;
     } </pre>
 
-<h2>Creating Filters</h2>
+<h2>Creating Filters Outside a Server Configuration</h2>
 <h3>ResourceActionFactory</h3>
 To create a filter, the ResourceActionFactory is used.
 To create After filter:
