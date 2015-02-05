@@ -73,7 +73,8 @@
 <h2>Filter Examples</h2>
 <h3>Before Filter</h3>
 <pre>
-    // Add a filter to intercept and reject letters to 'Lee'
+    // Add a filter to intercept 
+    // and reject letters to 'Lee'
     before "rejectLee", 
         "/letter/:name", 
         "GET", 
@@ -87,7 +88,8 @@
 
 <h3>After Filter</h3>
 <pre>
-    // Add a filter to capture the response and change its text to uppercase
+    // Add a filter to capture the response 
+    // and change its text to uppercase
     after "upperCaseFilter", 
         "/letter/:name", 
         "GET", 
