@@ -80,7 +80,8 @@
         [(FilterOptions.PassActionParams): true], { name ->
             if ( name == "Lee")
                 error 403, "Lee not allowed"
-            requestContext; /// before filter closures return the requestContext
+            /// closure must return the requestContext
+            requestContext; 
     }
 </pre>
 
@@ -99,6 +100,14 @@
 <h3>ResourceActionFactory</h3>
 To create a filter, the ResourceActionFactory is used.
 To create After filter:
-<pre>ResourceActionFactory.createAfterFilter(name, url, options, order, closure)</pre>
+<pre>ResourceActionFactory.createAfterFilter(name, 
+    url, 
+    options, 
+    order, 
+    closure)</pre>
 And to create Before filter:
-<pre>ResourceActionFactory.createBeforeFilter(name, url, options, order, closure)</pre>
+<pre>ResourceActionFactory.createBeforeFilter(name, 
+    url, 
+    options, 
+    order, 
+    closure)</pre>
