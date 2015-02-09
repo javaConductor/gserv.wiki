@@ -1,5 +1,5 @@
 
-###gServ may be used as an HTTP sever to serve static content as well as REST resources
+###gServ may be used as a standalone HTTP sever to serve static content as well as REST resources written as Groovy scripts
 ##Requirements
 Java 1.6+ on the PATH
 
