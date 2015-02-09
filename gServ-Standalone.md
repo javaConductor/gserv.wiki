@@ -1,22 +1,13 @@
 
 ###gServ may be used as an HTTP sever to serve static content as well as REST resources
-##Getting Started
-###Prerequisites
-1. Install Java 1.6+ and Set JAVA_HOME to point to the installation.
-1. Install gServ
-    - Linux
-        - Download [gServ Installer](https://github.com/javaConductor/gserv/blob/master/gservInstaller-0.9.5.jar) 
-        - run installer <pre>java -jar gservInstaller-&lt;version&gt;.jar </pre>
-    
-    - Windows
-        - No Windows Installer yet
-        - download the dist/windows/gserv*.zip file from [GitHub](https://github.com/javaConductor/gserv/tree/master/dist/windows) to your local machine 
-        - copy the gserv folder in the zip file to the programs folder (eg. "C:\Program Files") on your local drive
-        - add folder/gserv/bin to the PATH using the Control Panel -> System -> Advanced System Settings
-        - start new command shell
+##Requirements
+Java 1.6+ on the PATH
 
-1. Verify installation
-    - type 'gserv' at the prompt
+##Install
+Copy the contents of [dist folder on GitHub](https://github.com/javaConductor/gserv/tree/master/dist/) to a local folder. Add that folder to your PATH.
+
+##Verify installation
+  type 'gserv' at the prompt
 
 This should print the gServ options to the console.
 <h2>Serving Static Content</h2>
