@@ -3,10 +3,12 @@ Requests are handled by **action functions**.  All path variable values will be 
 
 ##Get Requests
 <pre>
-    get "/books/:id", { id -> 
-        write "text/plain", "Here is the inventory."
+    get "/books/:id:Integer", { id -> 
+        def bk = someService.getBook(id)
+        writeJson asMap(bk)
     }
 </pre>
+In the above example, the path variable _id_ is converted to a Long before it is passed to the action function.
 
 ##Put/Post Requests
 <pre>
@@ -17,11 +19,31 @@ Requests are handled by **action functions**.  All path variable values will be 
         def ok = someService.save( id, data )   
         writeJSON [success:ok]
     }
-</pre>
+</pre> 
+
+##Delete Requests
+<pre>
+    delete "/books/:id", {id ->
+        // remove the book
+        def ok = someService.removeBook( id )   
+        writeJSON [success:ok]
+    }
+</pre> 
 
 ##Request Context
-The request context represents the current request 
-
+The request context represents the current HTTP request and accessible from within an action function. For secured calls, the context can contain the user's Principal object. Each request context has an id() method which returns a unique id for each request.
+<pre>
+    put "/books/:id:Integer", { id -> 
+        def requestId = requestContext.id()
+        def requestPath = requestContext.requestURI.path()
+        def requestMethod = requestContext.requestMethod()
+        someService.updateRequestLog(requestId, requestMethod, requestPath)
+        def bk = someService.getBook(id)
+        writeJson asMap(bk)
+    }
+</pre>
+In the above example, we used the builtin **requestContext** object to update a request log with current request information. 
+ 
 ##Implicit Conversions
 On PUT/POST requests, the first argument to the action function is in the input stream to the data being sent.
 However, if the first argument is declared as a String or byte[] then that argument will be converter to that type. 
@@ -54,15 +76,13 @@ gserv.http {
 In the above example, the first argument to the action function is of type Post.  The argument was converted by the conversion defined in the server config.
 
 ##Action Function Delegate
-There are built-in functions available to every action function.
+Along with the RequestContext, there are built-in functions available to every action function.
 
-The following is list:
+The following is a list:
     write(contentType, byte[] data) - writes data and closes connection
     writeJson(Map | List) - writes Map or List as JSON document data and closes connection
     error(int status, String message) - sets status, sends text message then closes connection
     header(String httpHeader, String headerValue) - sets header on response
     location(uri) - sets the location header to _uri_
     
-
-
 
