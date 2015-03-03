@@ -79,10 +79,10 @@ In the above example, the first argument to the action function is of type Post.
 Along with the RequestContext, there are built-in functions available to every action function.
 
 The following is a list:
-    write(contentType, byte[] data) - writes data and closes connection
-    writeJson(Map | List) - writes Map or List as JSON document data and closes connection
-    error(int status, String message) - sets status, sends text message then closes connection
-    header(String httpHeader, String headerValue) - sets header on response
-    location(uri) - sets the location header to _uri_
+-    write(contentType, byte[] data) - writes data and closes connection
+-    writeJson(Map | List) - writes Map or List as JSON document data and closes connection
+-    error(int status, String message) - sets status, sends text message then closes connection
+-    header(String httpHeader, String headerValue) - sets header on response
+-    location(uri) - sets the location header to _uri_
     
 
