@@ -121,7 +121,7 @@ The following is list:
    - contentType(contentType) - sets Content-Type header on response 
    - redirect(url) - Issues HTTP Redirect (302), sets Location header to the new location.
    - link(actionName, data) - creates a URI to a named-action 
-
-
+   - useResourceDocs(boolean) - If set to true, the classpath:/docs folder will be searched.  The first one found will be returned.
+   - static_root(String path) - Path to search for static content
 
 
