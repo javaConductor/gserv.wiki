@@ -4,8 +4,11 @@ Requests are handled by **action functions**.  All path variable values will be 
 #Request Types
 ##Get Requests
 <pre>
-    get "/accounts/:accountId/transactions/:startDate/:endDate", { accountId, startDate, endDate ->
-        List transactions = someService.getTransactions( accountId, startDate, endDate)
+    get "/accounts/:accountId/transactions/:startDate/:endDate", { 
+      accountId, startDate, endDate ->
+        List transactions = someService.getTransactions( accountId, 
+                                                         startDate, 
+                                                         endDate)
         writeJson transactions 
     }
 </pre>
@@ -29,68 +32,38 @@ Not (yet) supported
 The request context represents the current request and is of type io.github.javaconductor.gserv.requesthandler.RequestContext. 
 Below are some of the values in the RequestContext  
 <pre>interface RequestContext {
-
     Map<String, String> getRequestHeaders()
-
     void setRequestHeaders(Map<String, String> requestHeaders)
-
     Map<String, String> getResponseHeaders()
-
     void setResponseHeaders(Map<String, String> responseHeaders)
-
     InputStream getRequestBody()
-
     void setRequestBody(InputStream requestBody)
-
     OutputStream getResponseBody()
-
     void setResponseBody(OutputStream responseBody)
-
     Map getAttributes()
-
     void setAttributes(Map attributes)
-
     String getRequestMethod()
-
     void setRequestMethod(String requestMethod)
-
     URI getRequestURI()
-
     void setRequestURI(URI requestURI)
-
     int getResponseCode()
-
     void setResponseCode(int responseCode)
-
     Principal getPrincipal()
-
     void setPrincipal(Principal principal)
-
     InetSocketAddress getLocalAddress()
-
     void setLocalAddress(InetSocketAddress localAddress)
-
     InetSocketAddress getRemoteAddress()
-
     void setRemoteAddress(InetSocketAddress remoteAddress)
-
     String getProtocol()
-
     void setProtocol(String protocol)
-
     Object getAttribute(String key)
-
     void setAttribute(String key, Object value)
-
     def close()
-
     def isClosed()
-
     def setStreams(InputStream is, OutputStream os)
-
     void sendResponseHeaders(int responseCode, long size)
-
     def id()
+}
 </pre>
 #Implicit Conversions
 ###Incoming Data
