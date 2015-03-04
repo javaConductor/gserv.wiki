@@ -1,12 +1,15 @@
 #Request Handling
 Requests are handled by **action functions**.  All path variable values will be passed to the action function in order. Each HTTP method is described below:
 
+#Request Types
 ##Get Requests
 <pre>
-    get "/books/:id", { id -> 
-        write "text/plain", "Here is the inventory."
+    get "/accounts/:accountId/transactions/:startDate/:endDate", { accountId, startDate, endDate ->
+        List transactions = someService.getTransactions( accountId, startDate, endDate)
+        writeJson transactions 
     }
 </pre>
+
 
 ##Put/Post Requests
 <pre>
@@ -19,10 +22,78 @@ Requests are handled by **action functions**.  All path variable values will be 
     }
 </pre>
 
-##Request Context
-The request context represents the current request 
+##Patch Requests
+Not (yet) supported
 
-##Implicit Conversions
+#Request Context
+The request context represents the current request and is of type io.github.javaconductor.gserv.requesthandler.RequestContext. 
+Below are some of the values in the RequestContext  
+<pre>interface RequestContext {
+
+    Map<String, String> getRequestHeaders()
+
+    void setRequestHeaders(Map<String, String> requestHeaders)
+
+    Map<String, String> getResponseHeaders()
+
+    void setResponseHeaders(Map<String, String> responseHeaders)
+
+    InputStream getRequestBody()
+
+    void setRequestBody(InputStream requestBody)
+
+    OutputStream getResponseBody()
+
+    void setResponseBody(OutputStream responseBody)
+
+    Map getAttributes()
+
+    void setAttributes(Map attributes)
+
+    String getRequestMethod()
+
+    void setRequestMethod(String requestMethod)
+
+    URI getRequestURI()
+
+    void setRequestURI(URI requestURI)
+
+    int getResponseCode()
+
+    void setResponseCode(int responseCode)
+
+    Principal getPrincipal()
+
+    void setPrincipal(Principal principal)
+
+    InetSocketAddress getLocalAddress()
+
+    void setLocalAddress(InetSocketAddress localAddress)
+
+    InetSocketAddress getRemoteAddress()
+
+    void setRemoteAddress(InetSocketAddress remoteAddress)
+
+    String getProtocol()
+
+    void setProtocol(String protocol)
+
+    Object getAttribute(String key)
+
+    void setAttribute(String key, Object value)
+
+    def close()
+
+    def isClosed()
+
+    def setStreams(InputStream is, OutputStream os)
+
+    void sendResponseHeaders(int responseCode, long size)
+
+    def id()
+</pre>
+#Implicit Conversions
+###Incoming Data
 On PUT/POST requests, the first argument to the action function is in the input stream to the data being sent.
 However, if the first argument is declared as a String or byte[] then that argument will be converter to that type. 
 <pre>
@@ -55,7 +126,16 @@ gserv.http {
 </pre>
 In the above example, the first argument to the action function is of type Post.  The argument was converted by the conversion defined in the server config.
 
-##Action Function Delegate
+###Action Path Variable Conversion
+Action path variables are, by default, strings. To specify that a particular variable is an integer, append ':Integer' to the variable name.  This will guarantee that the value passed in the request is an integer and is of type java.lang.Integer.
+<pre>
+    get "/books/:id:Integer", { id -> 
+        def bk = someService.getBook(id)
+        writeJson asMap(bk)
+    }
+</pre>
+
+#Action Function Delegate
 There are built-in functions available to every action function.
 
 The following is list:
