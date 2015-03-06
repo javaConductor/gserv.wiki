@@ -26,8 +26,8 @@ Requests are handled by **action functions**.  All path variable values will be 
 </pre>
 
 ##Delete Requests
-    delete "/accounts/:accountId/transactions/:transId", { transId ->
-        boolean success = someService.removeTransaction( transId)
+    delete "/accounts/:accountId/transactions/:transId", { accountId, transId ->
+        boolean success = someService.removeAccountTransaction( accountId, transId)
         writeJson [ok: success]
     }
 
