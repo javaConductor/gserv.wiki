@@ -28,6 +28,12 @@ Requests are handled by **action functions**.  All path variable values will be 
 ##Patch Requests
 Not (yet) supported
 
+##Delete Requests
+    delete "/accounts/:accountId/transactions/:transId", { transId ->
+        boolean success = someService.removeTransaction( transId)
+        writeJson [ok: success]
+    }
+
 #Request Context
 The request context represents the current request and is of type io.github.javaconductor.gserv.requesthandler.RequestContext. 
 Below are some of the values in the RequestContext  
