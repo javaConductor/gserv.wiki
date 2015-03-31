@@ -20,13 +20,12 @@
     <tr> <td>String url</td><td>The path for which this filter is defined.</td></tr>
     <tr> <td>List&lt;String&gt; method</td><td>"GET" | "PUT" | "POST" | "DELETE"</td></tr>
     <tr> <td>Map options</td><td><table width="100%">
-        <tr><th>PassActionParams</th><td>Boolean</td><td>If true, the Action variables will be passed to the beforeFunction. Default is false.</td></tr>
         <tr><th>MatchedActionsOnly</th><td>Boolean</td><td>If true, the beforeFunction will ONLY be called when the request path actually matches an action or static path. Default is false.</td></tr>
     </table>
     </td></tr>
     <tr> <td>Integer order</td><td>An integer which specifies the relative order of filter execution.  Low numbers are run first. The default is 5. </td></tr>
     <tr> <td>Closure beforeFunction</td><td>The closure that is called whenever this filter is invoked.
-    The arguments passed to the closure vary depending on the filter's options.  If the 'PassActionParams'is set to 'true', then the action variables will be passed to the closure, in order, as arguments..
+    The arguments passed to the closure vary depending on the filter's options. 
         <br/>This closure must return: a modified or wrapped RequestContext implementation, or null.
     </td></tr>
 
@@ -47,7 +46,7 @@
     <tr> <td>String url </td><td>The path for which this filter is defined.</td></tr>
     <tr> <td>List method</td><td>"GET" | "PUT" | "POST" | "DELETE"</td></tr>
     <tr> <td>Map options</td><td><table width="100%">
-        <tr><th>PassActionParams</th><td>Boolean</td><td>If true, the Action variables will be passed to the afterFunction. Default is false.</td></tr>
+    
         <tr><th>MatchedActionsOnly</th><td>Boolean</td><td>If true, the afterFunction will ONLY be called when the request path actually matches a resource action or static path. Default is false.</td></tr>
     </table>
     </td></tr>
@@ -63,9 +62,9 @@
 </p>
 
 <h2>Filter Function Signatures</h2>
-<h3>Before*</h3>
+<h3>Before</h3>
 <pre>RequestContext beforeFn ( )</pre>
-* When filter option 'PassActionParams' is set to true in the filter config, all the args that would go to the actual action will be pass here also.
+
 
 <h3>After </h3>
 <pre>byte[] afterFn ( RequestContext requestContext, byte[] data )</pre>
@@ -78,7 +77,7 @@
     before "rejectLee", 
         "/letter/:name", 
         "GET", 
-        [(FilterOptions.PassActionParams): true], { name ->
+        [:], { name ->
             if ( name == "Lee")
                 error 403, "Lee not allowed"
             /// closure must return the requestContext
