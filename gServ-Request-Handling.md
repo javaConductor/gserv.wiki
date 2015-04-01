@@ -62,20 +62,35 @@ The request context represents the current request and is of type io.github.java
 #Accessing Headers
 
 ##Request Headers
-Request headers can be accessed using the built-in variable _requestContext_. Example:
+Request headers can be accessed using the built-in variable _requestContext_. 
+Example:
 
-<pre>...
+<pre>
+
 get() { 
     requestContext.requestHeaders['Accept'].each { acceptValue ->
         println "Accepts $acceptValue"
     }
 }
-...</pre>
 
-Above is an example where we print all the acceptable content types.  The requestContext contains a _Map_ called _requestHeaders_ which contains an entry for each HTTP header contained in the request.  Each entry is stored as a List therefore each header may have multiple values.  
+</pre>
+
+Above is an example where we print all the acceptable content types.  The requestContext contains a _Map_ called _requestHeaders_ which contains an entry for each HTTP header contained in the request.  Each entry is stored as a List therefore some header may have multiple values.
 
 ##Response Headers
-
+Response headers can be accessed using the built-in variable _requestContext_.
+<pre>
+get('/sales/:year/:month/:day'){ yr, month,day ->
+    def csvData = service.getSalesForDate(yr,month,day)
+    // prior to v0.9.9
+    requestContext.responseHeaders[ 'Content-Type' ] = [ 'text/csv' ] 
+    // as of v0.9.9
+    requestContext.setResponseHeader('Content-Type', 'text/csv')    
+    write(csvData)
+}
+</pre>
+Above is an example where we get sales data for a particular day in the CSV format. We set the content-type header value to 'text/csv' as a List. 
+ 
 #Implicit Conversions
 ###Incoming Data
 On PUT/POST requests, the first argument to the action function is in the input stream to the data being sent.
