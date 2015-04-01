@@ -65,11 +65,11 @@ The request context represents the current request and is of type io.github.java
 Request headers can be accessed using the built-in variable _requestContext_. Example:
 
 . . .
-get() { 
+<pre>get() { 
     requestContext.requestHeaders['Accept'].each { acceptValue ->
         println "Accepts $acceptValue"
     }
-}
+}</pre>
 . . .
 Above is an example where we print all the acceptable content types.  The requestContext contains a _Map_ called _requestHeaders_ which contains an entry for each HTTP header contained in the request.  Each entry is stored as a List therefore each header may have multiple values.  
 
