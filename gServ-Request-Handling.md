@@ -58,6 +58,23 @@ The request context represents the current request and is of type io.github.java
     def id()
 }
 </pre>
+
+#Accessing Headers
+
+##Request Headers
+Request headers can be accessed using the built-in variable _requestContext_. Example:
+
+. . .
+get() { 
+    requestContext.requestHeaders['Accept'].each { acceptValue ->
+        println "Accepts $acceptValue"
+    }
+}
+. . .
+Above is an example where we print all the acceptable content types.  The requestContext contains a _Map_ called _requestHeaders_ which contains an entry for each HTTP header contained in the request.  Each entry is stored as a List therefore each header may have multiple values.  
+
+##Response Headers
+
 #Implicit Conversions
 ###Incoming Data
 On PUT/POST requests, the first argument to the action function is in the input stream to the data being sent.
