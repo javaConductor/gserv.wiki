@@ -2,8 +2,9 @@ In accordance with one of the constraints of REST, **HATEOAS**, gServ provides f
 
 Below is the 'Thing' resource - it defines a "links" function that returns an array of links.
 <pre>
-
-Resource("thing"){
+def gserv = ...
+def service = ...
+gserv.resource("thing"){
 
     links{ id ->
         [
