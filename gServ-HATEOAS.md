@@ -1,0 +1,36 @@
+In accordance with one of the constraints of REST, **HATEOAS**, gServ provides facilities for defining and producing links related to a particular resource. 
+
+Below is the 'Thing' resource - it defines a "links" function that returns an array of links.
+<pre>
+
+Resource("thing"){
+
+    links{ id ->
+        [
+            [rel:"self", href:"/thing/$id", method: "GET" ],
+            [rel:"edit", href:"/thing/$id", method: "PUT" ],
+            [rel:"delete", href:"/thing/$id", method: "DELETE" ]
+        ]
+
+    }
+
+    put("/:id"){ Thing thing, id ->
+        def thing = service.updateThing(thing)
+        location "/thing/$id"
+        writeJson [thing : thing, links : links(id) ]
+    } 
+    
+    delete("/:id"){ id ->
+        def ok = service.deleteThing(id)
+        writeJson [success : ok ]
+    } 
+    
+    get("/:id"){ id ->
+        def thing = service.getThing(id)
+        writeJson [ thing:thing, links:links(id) ]
+    } 
+    
+}
+</pre>
+
+The "links" function is user-defined and can have multiple arguments - these arguments can be used to create the links.
