@@ -56,7 +56,8 @@ gserv.resource("thing"){
     put("/:id"){ Thing thing, id ->
         def thing = service.updateThing(thing)
         location "/thing/$id"
-        writeJson [thing : thing, links : links(requestContext.principal.username, id) ]
+        writeJson [ thing : thing, 
+                    links : links(requestContext.principal.username, id) ]
     } 
     
     delete("/:id"){ id ->
@@ -66,7 +67,8 @@ gserv.resource("thing"){
     
     get("/:id"){ id ->
         def thing = service.getThing(id)
-        writeJson [ thing:thing, links:links(requestContext.principal.username, id) ]
+        writeJson [ thing:thing, 
+                    links:links(requestContext.principal.username, id) ]
     } 
     
 }
