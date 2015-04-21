@@ -1,4 +1,2 @@
-Welcome to the gserv wiki!
-<script>
-alert("alerting?");
-</script>
+Welcome to the gServ wiki!
+
