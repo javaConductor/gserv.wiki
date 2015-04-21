@@ -23,7 +23,7 @@ Here we serve static content from the <i>/public</i> folder on port 12000.
 </pre>
 The content of Math.groovy:
 <pre>
-    [GServ.Resource("/math"){
+    [Resource("/math"){
         get "/", {
             write "text/plain", "Welcome to our GServ Math example"
         }
