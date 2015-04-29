@@ -68,9 +68,9 @@ def bkResource = gserv.resource("/books") {
     }
     
     // responds  to /books/all
-    get “/all”, {  ->
+    get “/”, {  ->
         def books = bookService.allBooks ()
-        header “content-type”, “application/json”
+        responseHeader “content-type”, “application/json”
         writeJSON books
     }
 }
