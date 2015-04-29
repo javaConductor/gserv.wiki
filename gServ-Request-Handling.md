@@ -78,15 +78,24 @@ get() {
 Above is an example where we print all the acceptable content types.  The requestContext contains a _Map_ called _requestHeaders_ which contains an entry for each HTTP header contained in the request.  Each entry is stored as a List therefore some header may have multiple values.
 
 ##Response Headers
-Response headers can be set using the built-in variable _requestContext_.
+There are functions to acccess the request headers. 
+
+Request
+=======
+def userAgent = requestHeader("User-Agent")
+def acceptList = requestHeaders("Accept")
+
+Response
+========
+responseHeader "Content-Type", "plain/text"
+responseHeaders "Content-Type", ["plain/text"]
+def contentType = responseHeader("Content-Type")
+
 <pre>
 get('/sales/:year/:month/:day'){ yr, month,day ->
     def csvData = service.getSalesForDate(yr,month,day)
-    // prior to v0.9.9
-    requestContext.responseHeaders[ 'Content-Type' ] = [ 'text/csv' ] 
-    // as of v0.9.9
-    requestContext.setResponseHeader('Content-Type', 'text/csv')    
-    write(csvData)
+    responseHeader 'Content-Type', 'text/csv'
+   write(csvData)
 }
 </pre>
 Above is an example where we get sales data for a particular day in the CSV format. We set the content-type header value to 'text/csv' as a List. 
@@ -149,5 +158,14 @@ The following is list:
    - link(actionName, data) - creates a URI to a named-action 
    - useResourceDocs(boolean) - If set to true, the classpath:/docs folder will be searched.  The first one found will be returned.
    - static_root(String path) - Path to search for static content
+   - requestHeader( String header) - returns the specified request header. If multiple values, the first is returned.
+   - requestHeaders(String header) - returns all values for the specified request header as List.
+   
+   - responseHeader(String headerName) -  - returns values for response header. If multiple
+   - responseHeaders(String headerName) - returns values for response header as List
+   - responseHeader(String headerName, String value) - add _value_ to specified response header values to 
+   - responseHeaders(String headerName, List valueList) - set response header values to _valueList_ 
+
+
 
 In addition to these functions, a built-in variable, _requestContext_ is available and contains the context for the current request.
