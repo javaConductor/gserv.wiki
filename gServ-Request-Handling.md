@@ -62,13 +62,18 @@ The request context represents the current request and is of type io.github.java
 #Accessing Headers
 
 ##Request Headers
-Request headers can be accessed using the built-in variable _requestContext_. 
+Request headers can be accessed using the built-in functions: 
+<pre>
+def userAgent = requestHeader("User-Agent")
+List acceptList = requestHeaders("Accept")
+</pre>
+
 Example:
 
 <pre>
 
 get() { 
-    requestContext.requestHeaders['Accept'].each { acceptValue ->
+    requestHeaders('Accept').each { acceptValue ->
         println "Accepts $acceptValue"
     }
 }
@@ -78,19 +83,14 @@ get() {
 Above is an example where we print all the acceptable content types.  The requestContext contains a _Map_ called _requestHeaders_ which contains an entry for each HTTP header contained in the request.  Each entry is stored as a List therefore some header may have multiple values.
 
 ##Response Headers
-There are functions to acccess the request headers. 
-
-Request
-=======
-def userAgent = requestHeader("User-Agent")
-def acceptList = requestHeaders("Accept")
-
-Response
-========
+There are 3 functions to acccess the request headers:
+<pre>
 responseHeader "Content-Type", "plain/text"
 responseHeaders "Content-Type", ["plain/text"]
 def contentType = responseHeader("Content-Type")
+</pre>
 
+Example:
 <pre>
 get('/sales/:year/:month/:day'){ yr, month,day ->
     def csvData = service.getSalesForDate(yr,month,day)
@@ -161,11 +161,7 @@ The following is list:
    - requestHeader( String header) - returns the specified request header. If multiple values, the first is returned.
    - requestHeaders(String header) - returns all values for the specified request header as List.
    
-   - responseHeader(String headerName) -  - returns values for response header. If multiple
+   - responseHeader(String headerName) - returns values for response header. If multiple
    - responseHeaders(String headerName) - returns values for response header as List
    - responseHeader(String headerName, String value) - add _value_ to specified response header values to 
    - responseHeaders(String headerName, List valueList) - set response header values to _valueList_ 
-
-
-
-In addition to these functions, a built-in variable, _requestContext_ is available and contains the context for the current request.
