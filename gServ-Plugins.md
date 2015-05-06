@@ -14,7 +14,7 @@ Supports [CORS](http://en.wikipedia.org/wiki/Cross-origin_resource_sharing) (Cro
 
 The plugin adds a function the ServerConfig: _cors(path, whichClients)_
 
-GServ has 3 ways to determine which clients are allowd access:
+GServ has 3 ways to determine which clients are allowed access:
 
 - **allowAll(seconds)** - allows all clients for a period of time
 - **whiteList(seconds, hostEntryMap)** - each client on the whitelist can access the resource as specified in the host entry
@@ -39,22 +39,25 @@ HostEntryMap is a Map where key is the hostname or IP address and the value has 
     ];
 
    def badHostList = [
-        "129.255.192.33": [
-          methods             : ["GET", "PUT", "POST"],
-          maxAge              : 7200
+        "hacker.com": [
+          methods             : ["GET", "PUT", "POST"]
         ],
-        "129.255.192.34": [
-          methods             : ["GET", "PUT", "POST"],
-          maxAge              : 7200
+        "viruswritersguild.org": [
+          methods             : ["GET", "PUT", "POST"]
         ]
     ];
 
 gserv.plugins{
       plugin ( 'cors', [:] )
     }.http{
-      cors('/public', allowAll(3600))// can be accessed by everyone
-      cors('/private/*', whiteList(3600, privateHostList))// can ONLY be accessed by the hosts in the list
-      cors('/user/*', blackList(3600, badHostList))// can be accessed by any host EXCEPT the ones in the list
+      // can be accessed by everyone
+      cors('/public', allowAll(3600))
+
+      // can ONLY be accessed by the hosts in the list
+      cors('/private', whiteList(3600, privateHostList))
+
+      // can be accessed by any host EXCEPT the ones in the list
+      cors('/user/*', blackList(3600, badHostList))
 
       get('/public'){ ->
         write( "This is the public message.")
@@ -101,4 +104,3 @@ new GServ().plugins{
 
 ####Notes:
 To declare a plugin, use the 'plugins' function of GServ instance and pass the closure that defines the plugins for this gServInstance.  In this closure, call the function 'plugin(name,options)' for each plugin you would like to use in that gServInstance.  When using third-party plugins, be sure to read the plugin's documentation for any added Actions, Filters or new functions to the various definition closures (eg. ServerInstanceDef, ResourceActionDef, etc.)
-
