@@ -75,6 +75,36 @@ gserv.plugins{
 </pre>  
 
 ### Client Caching (ETag-Weak/Strong)
+The Client Caching plugin adds the ETAG header to the response.  The Etag value is calculated by a user-defined function.
+To create an ETag value for a request, a function must be defined to calculate it.  Below is an example:
+
+<pre>
+gserv.plugins{
+      plugin ( 'cors', [:] )
+    }.http{
+
+      get('/big/static/data/:id'){ id ->
+        writeJson bigData(id)
+      }
+
+      /// Here we are not going to produce the BIG data, we are using the id 
+      weakETag( "/big/static/data/:id"){ requestContext, List args ->
+          Encoder.md5WithBase64(args.join('//').bytes)
+      }
+
+      get('/user/:id/status'){ id ->
+        writeJson userStatus( id )
+      }
+
+      /// Here, because the data is more dynamic, we have to actually produce the data and then calc the ETag
+      strongETag( "/user/:id/status"){requestContext, byte[] data ->
+          //MD5 the user status data as the hash
+          Encoder.md5WithBase64(data)
+        }
+
+
+}
+</pre>
 
 ####Notes:
 The built-in plugins do not need to be registered - just declared inside the gServInstance. 
