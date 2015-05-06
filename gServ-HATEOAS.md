@@ -1,4 +1,4 @@
-In accordance with one of the constraints of REST, **HATEOAS**, gServ provides facilities for defining and producing links related to a particular resource. 
+In accordance with one of the constraints of [REST](http://en.wikipedia.org/wiki/Representational_state_transfer), **[HATEOAS](http://en.wikipedia.org/wiki/HATEOAS)**, gServ provides facilities for defining and producing links related to a particular resource. 
 
 Below is the 'Thing' resource - it defines a "links" function that returns an array of links.
 <pre>
