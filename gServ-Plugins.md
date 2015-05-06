@@ -7,7 +7,11 @@ Supports Encoding-Type: gzip, compress
 - Client Caching (ETag Weak/Strong)
 
 ### Compression
-The Compression plugin adds the ETAG header to the response.  The Etag value is calculated by a user-defined function.
+The compression plugin will automatically compress any request and/or response when specified in the request header.
+
+If the request contains **Accept-Encoding** header with one of: gzip, deflate, the response data will be encoded before any other processing.
+
+If the request contains **Content-Encoding** header with one of: gzip, deflate, the request data will be compressed after all other processing.
 
 ### CORS
 Supports [CORS](http://en.wikipedia.org/wiki/Cross-origin_resource_sharing) (Cross Site Resource Sharing) specification. This allows the application to decide which clients can access a resource when the client is different from the resource.
