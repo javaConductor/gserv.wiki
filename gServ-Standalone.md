@@ -122,7 +122,7 @@ Below is an example configuration file:
         "trustManagerAlgorithm": "SunX509",
         "keystoreFilePath": "/Users/javaConductor/gserv.keystore",
         "keyStoreImplementation": "JKS",
-        "password": "remoteip",
+        "password": "secretStuff",
         "sslProtocol" : "TLS"
     },
     "plugins": {
