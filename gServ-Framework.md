@@ -9,7 +9,7 @@ Add the following dependency to your pom.xml file
 &lt;dependency>
         &lt;groupId>io.github.javaconductor&lt;/groupId>
         &lt;artifactId>gserv&lt;/artifactId>
-        &lt;version>0.9.8&lt;/version>
+        &lt;version>0.9.9&lt;/version>
         &lt;type>jar&lt;/type>
 &lt;/dependency>
 </pre>
@@ -28,7 +28,7 @@ Also, add the following repository reference to your repositiories element:
 </pre>
 * Using Gradle
 Add the following dependency to your build.gradle file
-<pre>compile(group: 'io.github.javaconductor', name: 'gserv', version: '0.9.8', ext: 'jar')</pre>
+<pre>compile(group: 'io.github.javaconductor', name: 'gserv', version: '0.9.9', ext: 'jar')</pre>
 Also, add the following repository reference:
 <pre>
 repositories {
