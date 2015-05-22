@@ -63,7 +63,8 @@
 
 <h2>Filter Function Signatures</h2>
 <h3>Before</h3>
-<pre>RequestContext beforeFn ( )</pre>
+<pre>RequestContext beforeFn(RequestContext context, List actionVars)
+</pre>
 
 
 <h3>After </h3>
