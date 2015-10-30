@@ -160,7 +160,7 @@ Second, take advantage of the implicit conversion to FormData (io.github.javacon
 There will be a corresponding action:
 
 <pre>
-    get "/user/photo/form", { FormData fd -> 
+    post "/user/photo/form", { FormData fd -> 
         // use the fieldValue collection in FormData to get form field values
         def description = fd.fieldValue['description']
         // The FormData object also contains a list 'files' representing each file uploaded.
