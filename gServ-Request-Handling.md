@@ -147,8 +147,9 @@ Action path variables are, by default, strings. To specify that a particular var
 An action may be used to handle a PUT/POST HTML form. Two things must be done:
 First, the *action* attribute of the form must be the URL for the action. 
 Second, take advantage of the implicit conversion to FormData (io.github.javaconductor.gserv.converters.FormData) class.
-</br>Example:
-</br>For a form such as this:
+<br>Example:
+<br>For a form such as this:
+
 <pre>
     &lt;form action="/user/photo/form" method="POST"&gt;
        Description: &lt;input type="text" name="description"> &lt;/br&gt;
