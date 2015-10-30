@@ -101,6 +101,9 @@ The content of Math.groovy:
                 <td class="cmdLineOption">-c</td>  <td class="optionDescription">GServ Config file name</td> 
             </tr>
             <tr>
+                <td class="cmdLineOption">-x</td>  <td class="optionDescription">Sets the number of threads to use for request processing. Default: Number of processors on system + 1</td> 
+            </tr>
+            <tr>
                 <td colspan='2'> </td>
             </tr>
         </table>
@@ -134,14 +137,14 @@ Below is an example configuration file:
             "resourceScripts" : ["resources/Resource1.groovy","resources/Resource2.groovy"],
             "port" : 11111,
             "bindAddress": "127.0.0.1",
-            "static_roots" : [ "/Users/javaConductor/src/main/resources/docs" ]
+            "static_roots" : [ "/Users/javaConductor/public" ]
         },{
               "https": true,
               "name" : "singlePageMath2",
               "resourceScripts" : ["resources/Resource2.groovy"],
               "port" : 11112,
               "bindAddress": 127.0.0.1,
-              "static_roots" : [ "/Users/javaConductor/src/main/resources/docs" ]
+              "static_roots" : [ "/Users/javaConductor/public" ]
           }],
 
     "classpath" : ["/apps/lib/service1.jar","/apps/lib/service2.jar"]
