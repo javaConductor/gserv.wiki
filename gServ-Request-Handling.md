@@ -164,9 +164,11 @@ The action to handle the form would look something like this:
         def description = fd.fieldValue['description']
         // The FormData object also contains a list 'files' representing each file uploaded.
         def fileInputStream = fd.files[0].content
+        def contentType = fd.files[0].contentType
+        def imageFilename = fd.files[0].name
         // do some stuff ...
         def image = someService.readImage(fileInputStream)
-        def imageId = someService.saveImage(description, image);
+        def imageId = someService.saveImage(imageFileName, contentType, description, image);
         // write response
         writeJson [success:true, id: imageId]
     }
