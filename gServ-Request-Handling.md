@@ -163,7 +163,14 @@ The action to handle the form would look something like this:
     post "/user/photo/form", { FormData fd -> 
         // use the fieldValue collection in FormData to get form field values
         def description = fd.fieldValue['description']
-        // The FormData object also contains a list 'files' representing each file uploaded.
+
+        // The FormData instance also contains a list 'files' representing each file uploaded.
+        if (!fd.hasFiles()){
+            // return an error - no file was uploaded
+        }
+        if (fd.files[0].size > 10000000){
+            // return an error - file too large
+        }
         def fileInputStream = fd.files[0].content
         def contentType = fd.files[0].contentType
         def imageFilename = fd.files[0].name
