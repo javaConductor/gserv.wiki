@@ -157,7 +157,7 @@ Second, take advantage of the implicit conversion to FormData (io.github.javacon
     &lt;/form&gt;
 </pre>
 
-There will be a corresponding action:
+The action to handle the form would look something like this:
 
 <pre>
     post "/user/photo/form", { FormData fd -> 
@@ -169,10 +169,9 @@ There will be a corresponding action:
         def image = someService.readImage(fileInputStream)
         def imageId = someService.saveImage(description, image);
         // write response
-        writeJson [success:true, id: imageId: id]
+        writeJson [success:true, id: imageId]
     }
 </pre>
-
 
 
 #Action Function Delegate
