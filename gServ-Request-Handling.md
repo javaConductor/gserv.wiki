@@ -144,15 +144,31 @@ Action path variables are, by default, strings. To specify that a particular var
 </pre>
 
 ##HTML Form Handling
-An action may be used to handle a PUT/POST HTML form. First, the *action* attribute of the form must be the URL for the action. Finally, take advantage of the implicit conversion of FormData to the FormData((io.github.javaconductor.gserv.converters.FormData)) class.
-Example:
+An action may be used to handle a PUT/POST HTML form. Two things must be done:
+First, the *action* attribute of the form must be the URL for the action. 
+Second, take advantage of the implicit conversion to FormData (io.github.javaconductor.gserv.converters.FormData) class.
+</br>Example:
+</br>For a form such this:
 <pre>
-<form action="/user/photo/form" method="POST" >
-    Description: <input type="text" name="description"> </br>
-
-</form>
-
+    &lt;form action="/user/photo/form" method="POST"&gt;
+       Description: &lt;input type="text" name="description"> &lt;/br&gt;
+       Image: &lt;input type="file" name="imagefile"&gt; &lt;/br&gt;
+    &lt;/form&gt;
 </pre>
+
+There will be a corresponding action:
+
+<pre>
+    get "/user/photo/form", { FormData fd -> 
+        
+        def description = fd.fieldValue['description']
+        def fileInputStream = fd.files[0].content
+        def image = someService.readImage(fileInputStream)
+        def imageId = someService.saveImage(description, image);
+        writeJson [success:true, id: imageId: id]
+    }
+</pre>
+
 
 
 #Action Function Delegate
