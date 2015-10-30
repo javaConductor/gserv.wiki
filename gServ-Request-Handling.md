@@ -148,7 +148,7 @@ An action may be used to handle a PUT/POST HTML form. Two things must be done:
 First, the *action* attribute of the form must be the URL for the action. 
 Second, take advantage of the implicit conversion to FormData (io.github.javaconductor.gserv.converters.FormData) class.
 </br>Example:
-</br>For a form such this:
+</br>For a form such as this:
 <pre>
     &lt;form action="/user/photo/form" method="POST"&gt;
        Description: &lt;input type="text" name="description"> &lt;/br&gt;
@@ -158,7 +158,6 @@ Second, take advantage of the implicit conversion to FormData (io.github.javacon
 </pre>
 
 The action to handle the form would look something like this:
-
 <pre>
     post "/user/photo/form", { FormData fd -> 
         // use the fieldValue collection in FormData to get form field values
@@ -172,7 +171,6 @@ The action to handle the form would look something like this:
         writeJson [success:true, id: imageId]
     }
 </pre>
-
 
 #Action Function Delegate
 There are built-in functions available to every action function.
@@ -196,3 +194,4 @@ The following is list:
    - responseHeaders(String headerName) - returns values for response header as List
    - responseHeader(String headerName, String value) - add _value_ to specified response header values to 
    - responseHeaders(String headerName, List valueList) - set response header values to _valueList_ 
+   - toMap(Object bean) - converts objects into Map instances. Bean property names become the keys and bean property values become the value.
