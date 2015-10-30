@@ -168,7 +168,10 @@ The action to handle the form would look something like this:
         def imageFilename = fd.files[0].name
         // do some stuff ...
         def image = someService.readImage(fileInputStream)
-        def imageId = someService.saveImage(imageFileName, contentType, description, image);
+        def imageId = someService.saveImage(imageFileName, 
+                                            contentType, 
+                                            description, 
+                                            image);
         // write response
         writeJson [success:true, id: imageId]
     }
