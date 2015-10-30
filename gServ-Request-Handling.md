@@ -153,6 +153,7 @@ Second, take advantage of the implicit conversion to FormData (io.github.javacon
     &lt;form action="/user/photo/form" method="POST"&gt;
        Description: &lt;input type="text" name="description"> &lt;/br&gt;
        Image: &lt;input type="file" name="imagefile"&gt; &lt;/br&gt;
+       Upload File: &lt;input type="submit" &gt;  
     &lt;/form&gt;
 </pre>
 
@@ -160,11 +161,14 @@ There will be a corresponding action:
 
 <pre>
     get "/user/photo/form", { FormData fd -> 
-        
+        // use the fieldValue collection in FormData to get form field values
         def description = fd.fieldValue['description']
+        // The FormData object also contains a list 'files' representing each file uploaded.
         def fileInputStream = fd.files[0].content
+        // do some stuff ...
         def image = someService.readImage(fileInputStream)
         def imageId = someService.saveImage(description, image);
+        // write response
         writeJson [success:true, id: imageId: id]
     }
 </pre>
