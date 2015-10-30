@@ -101,6 +101,9 @@ The content of Math.groovy:
                 <td class="cmdLineOption">-c</td>  <td class="optionDescription">GServ Config file name</td> 
             </tr>
             <tr>
+                <td colspan='2'> </td>
+            </tr>
+            <tr>
                 <td class="cmdLineOption">-x</td>  <td class="optionDescription">Sets the number of threads to use for request processing. Default: Number of processors on system + 1</td> 
             </tr>
             <tr>
