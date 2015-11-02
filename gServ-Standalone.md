@@ -92,13 +92,13 @@ The content of Math.groovy:
                 <td colspan='2'> </td>
             </tr>
             <tr>
-                <td class="cmdLineOption">-g</td>  <td class="optionDescription">Disables the status page.</td>  
+                <td class="cmdLineOption">--no-status-page</td>  <td class="optionDescription">Disables the status page.</td>  
             </tr>
             <tr>
                 <td colspan='2'> </td>
             </tr>
             <tr>
-                <td class="cmdLineOption">-t</td>  <td class="optionDescription">Path to custom status page template.</td>  
+                <td class="cmdLineOption">--status-path</td>  <td class="optionDescription">Path to use for the status page.</td>  
             </tr>
             <tr>
                 <td colspan='2'> </td>
@@ -116,7 +116,7 @@ The content of Math.groovy:
                 <td colspan='2'> </td>
             </tr>
             <tr>
-                <td class="cmdLineOption">-j </td>  <td class="optionDescription">Classpath (list of Jars separated by commas)</td>
+                <td class="cmdLineOption">--classpath </td>  <td class="optionDescription">Classpath (list of Jars separated by commas)</td>
             </tr>
             <tr>
                 <td colspan='2'> Example: <pre>gserv -s /public -r This.groovy,That.groovy -j This.jar,That.jar</pre></td>
