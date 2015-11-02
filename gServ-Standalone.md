@@ -80,7 +80,31 @@ The content of Math.groovy:
                 <td colspan='2'> </td>
             </tr>
             <tr>
+                <td class="cmdLineOption">-n</td>  <td class="optionDescription">Name of the application</td>  
+            </tr>
+            <tr>
+                <td colspan='2'> </td>
+            </tr>
+            <tr>
                 <td class="cmdLineOption">-d</td>  <td class="optionDescription">Default Resource</td>  
+            </tr>
+            <tr>
+                <td colspan='2'> </td>
+            </tr>
+            <tr>
+                <td class="cmdLineOption">-g</td>  <td class="optionDescription">Disables the status page.</td>  
+            </tr>
+            <tr>
+                <td colspan='2'> </td>
+            </tr>
+            <tr>
+                <td class="cmdLineOption">-t</td>  <td class="optionDescription">Path to custom status page template.</td>  
+            </tr>
+            <tr>
+                <td colspan='2'> </td>
+            </tr>
+            <tr>
+                <td class="cmdLineOption">-v</td>  <td class="optionDescription">Prints the current gServ version</td>  
             </tr>
             <tr>
                 <td colspan='2'> </td>
@@ -137,7 +161,8 @@ Below is an example configuration file:
     "apps" : [{
             "https": false,
             "name" : "singlePageMath",
-            "resourceScripts" : ["resources/Resource1.groovy","resources/Resource2.groovy"],
+            "resourceScripts" : ["resources/Resource1.groovy",
+                                 "resources/Resource2.groovy"],
             "port" : 11111,
             "bindAddress": "127.0.0.1",
             "static_roots" : [ "/Users/javaConductor/public" ]
