@@ -49,8 +49,8 @@ The content of Math.groovy:
 <div>
         <table>
             <tr>
-                <th>Option</th>
-                <th>Meaning</th>
+                <th width="40%">Option</th>
+                <th width="60%">Meaning</th>
             </tr>
             <tr>
                 <td class="cmdLineOption">-s</td>  <td class="optionDescription">Static Content Folder</td>  
