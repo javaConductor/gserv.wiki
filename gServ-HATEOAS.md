@@ -34,7 +34,7 @@ gserv.resource("thing"){
 }
 </pre>
 
-The "links" function is user-defined and can have multiple arguments - these arguments can be used to create the links.
+The "links" function is user-defined and can have multiple arguments - these arguments and any other values can be used to create the links.
 
 <pre>
 def gserv = ...
